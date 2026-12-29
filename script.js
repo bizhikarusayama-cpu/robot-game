@@ -1,4 +1,35 @@
-const targetOrder = { budget: 100, days: 30, quality: 70 };
+const clientTypes = [
+  {
+    name: "🏥 病院の院長さん",
+    dialogue: "「患者さんのために、とにかく安全で絶対に故障しないロボットがほしいんだ。」",
+    pref: "quality", // 品質重視
+    hints: [
+      "💡 ヒント：失敗が許されない場所で使うから『品質の高さ』を一番評価してくれるよ！",
+      "💡 ヒント：予算や日数がある程度かかっても、高性能なAIや頑丈な作りを喜ぶ性格だ。"
+    ],
+    budget: 130, days: 35, quality: 85
+  },
+  {
+    name: "🍔 ファミレスの店長さん",
+    dialogue: "「新店舗のオープン日に間に合わせたい！配膳ロボットを急ぎで頼むよ！」",
+    pref: "days", // 納期重視
+    hints: [
+      "💡 ヒント：オープン日が決まっているから『約束の納期』を守ることが何より大事！",
+      "💡 ヒント：機能がシンプルでも、とにかく早く納品されると大満足する性格だ。"
+    ],
+    budget: 95, days: 22, quality: 60
+  },
+  {
+    name: "🎡 テーマパークの支配人さん",
+    dialogue: "「子供たちが喜ぶカッコいいマスコットロボットを作ってほしいんだ！」",
+    pref: "cost", // 見た目・予算重視
+    hints: [
+      "💡 ヒント：見た目が華やかなパーツが好き！でも『予算の安さ・利益』をかなり気にするよ。",
+      "💡 ヒント：無駄なコストを抑えて安く作ってあげると、とても感謝される性格だ。"
+    ],
+    budget: 105, days: 28, quality: 70
+  }
+];
 
 const partsData = {
   body: [
@@ -21,11 +52,27 @@ const partsData = {
   ]
 };
 
+let currentClient = null;
 let selectedParts = { body: null, ai: null, arm: null, staff: null };
-let gameState = { satisfaction: 100, currentCost: 0, currentDays: 0, currentQuality: 0, eventHappened: false };
+let gameState = { satisfaction: 100, cost: 0, days: 0, quality: 0 };
+let hintIndex = 0;
 
 function startGame() {
-  showScreen('screen-select');
+  currentClient = clientTypes[Math.floor(Math.random() * clientTypes.length)];
+  document.getElementById('client-name').textContent = currentClient.name;
+  document.getElementById('client-dialogue').textContent = currentClient.dialogue;
+  document.getElementById('target-budget').textContent = `${currentClient.budget}万円`;
+  document.getElementById('target-days').textContent = `${currentClient.days}日以内`;
+  document.getElementById('target-quality').textContent = `${currentClient.quality}点以上`;
+  document.getElementById('hint-text').textContent = "ボタンを押すと、お客さんの詳しい要望や隠された性格のヒントが聞けます。";
+  hintIndex = 0;
+
+  showScreen('screen-phase1');
+}
+
+function askClient() {
+  document.getElementById('hint-text').textContent = currentClient.hints[hintIndex % currentClient.hints.length];
+  hintIndex++;
 }
 
 function selectPart(type, index) {
@@ -51,43 +98,45 @@ function updateSummary() {
   if (selectedParts.staff) { cost += selectedParts.staff.cost; days += selectedParts.staff.days; quality += selectedParts.staff.quality; }
 
   days = Math.max(1, days);
-
-  gameState.currentCost = cost;
-  gameState.currentDays = days;
-  gameState.currentQuality = quality;
+  gameState.cost = cost;
+  gameState.days = days;
+  gameState.quality = quality;
 
   document.getElementById('total-cost').textContent = `${cost}万円`;
   document.getElementById('total-days').textContent = `${days}日`;
   document.getElementById('total-quality').textContent = `${quality}点`;
 
   const isReady = selectedParts.body && selectedParts.ai && selectedParts.arm && selectedParts.staff;
-  document.getElementById('btn-develop').disabled = !isReady;
+  document.getElementById('btn-to-phase2').disabled = !isReady;
 }
 
-function startDevelopment() {
-  showScreen('screen-dev');
-  let day = 0;
-  const totalDays = gameState.currentDays;
-  const progressBar = document.getElementById('progress-bar');
-  const dayText = document.getElementById('current-day');
+function goToPhase2() {
+  showScreen('screen-phase2');
+}
 
-  const timer = setInterval(() => {
-    day++;
-    dayText.textContent = day;
-    progressBar.style.width = `${Math.min(100, (day / totalDays) * 100)}%`;
-
-    if (day === Math.floor(totalDays / 2) && !gameState.eventHappened) {
-      clearInterval(timer);
-      triggerRandomEvent(() => startDevelopmentResume(day, totalDays));
-    } else if (day >= totalDays) {
-      clearInterval(timer);
-      setTimeout(showResult, 400);
+function handleDesignChoice(choice) {
+  const box = document.getElementById('design-event-box');
+  if (choice === 'A') {
+    gameState.cost -= 15;
+    gameState.days += 2;
+    alert("👌 設計を見直して15万円のコスト削減に成功！でも調整に2日余計にかかりました。");
+  } else if (choice === 'B') {
+    if (Math.random() < 0.5) {
+      alert("🎉 会社との交渉に成功！予算を削られずに済みました！");
+    } else {
+      alert("😭 交渉失敗... 会社から怒られて開発が遅れ、満足度も少し下がりました。（納期+3日 / 満足度-10%）");
+      gameState.days += 3;
+      gameState.satisfaction -= 10;
     }
-  }, 150);
+  }
+  box.style.display = 'none';
+  document.getElementById('btn-to-phase3').style.display = 'block';
 }
 
-function startDevelopmentResume(startDay, totalDays) {
-  let day = startDay;
+function goToPhase3() {
+  showScreen('screen-phase3');
+  let day = 0;
+  const totalDays = gameState.days;
   const progressBar = document.getElementById('progress-bar');
   const dayText = document.getElementById('current-day');
 
@@ -98,76 +147,75 @@ function startDevelopmentResume(startDay, totalDays) {
 
     if (day >= totalDays) {
       clearInterval(timer);
-      setTimeout(showResult, 400);
+      setTimeout(goToPhase4, 500);
     }
-  }, 150);
+  }, 120);
 }
 
-function triggerRandomEvent(callback) {
-  gameState.eventHappened = true;
-  const events = [
-    { title: "🚨 スタッフが病気で休んだ！", desc: "メインの開発スタッフが風邪で休んでしまいました。このままだと納期が5日伸びてしまいます！" },
-    { title: "🚨 お客さんの急な要望！", desc: "お客さんから『やっぱり空飛ぶ機能も追加してほしい！』と言われました。（追加費用30万円/7日必要）" },
-    { title: "🚨 会社から予算カットの命令！", desc: "会社の都合で使える予算が20万円減らされることになりました！" }
-  ];
-
-  const ev = events[Math.floor(Math.random() * events.length)];
-  document.getElementById('event-title').textContent = ev.title;
-  document.getElementById('event-desc').textContent = ev.desc;
-
-  document.getElementById('modal-event').classList.add('active');
-  window.eventCallback = callback;
+function goToPhase4() {
+  showScreen('screen-phase4');
 }
 
-function handleChoice(type) {
-  document.getElementById('modal-event').classList.remove('active');
-
-  if (type === 'A') {
-    gameState.satisfaction += 15;
-    gameState.currentDays += 5;
-    gameState.currentCost += 20;
-  } else if (type === 'B') {
-    const isSuccess = Math.random() < 0.7;
-    if (isSuccess) {
-      alert("🤝 交渉成功！お互いに納得できる条件でまとめました。（満足度キープ！）");
-      gameState.currentDays += 2;
+function handleTestChoice(choice) {
+  const box = document.getElementById('test-event-box');
+  if (choice === 'A') {
+    gameState.satisfaction += 20;
+    gameState.days += 4;
+    gameState.cost += 10;
+    alert("😁 お客さんは大歓喜！（満足度大幅アップ！）ですが納期とコストが増えました。");
+  } else if (choice === 'B') {
+    if (Math.random() < 0.7) {
+      alert("🤝 交渉成立！追加予算15万円と納期延長3日をもらいました！");
+      currentClient.budget += 15;
+      gameState.days += 3;
     } else {
-      alert("😢 交渉失敗... お客さんが少し不満そうです。（満足度-10%）");
-      gameState.satisfaction -= 10;
-      gameState.currentDays += 4;
+      alert("😰 交渉失敗... 追加は諦めてもらいましたが満足度が下がりました。（満足度-15%）");
+      gameState.satisfaction -= 15;
     }
-  } else if (type === 'C') {
-    alert("🙅‍♂️ 断りました！計画通り進めますが、お客さんの満足度が下がりました。（満足度-25%）");
-    gameState.satisfaction -= 25;
+  } else if (choice === 'C') {
+    alert("🙅‍♂️ きっぱり断りました。計画通りの納期を守ります。（満足度-20%）");
+    gameState.satisfaction -= 20;
   }
-
-  if (window.eventCallback) window.eventCallback();
+  box.style.display = 'none';
+  document.getElementById('btn-to-result').style.display = 'block';
 }
 
-function showResult() {
+function goToResult() {
   showScreen('screen-result');
 
-  const profit = targetOrder.budget - gameState.currentCost;
-  const isDaysOk = gameState.currentDays <= targetOrder.days;
-  const isQualityOk = gameState.currentQuality >= targetOrder.quality;
+  let profit = currentClient.budget - gameState.cost;
+  let finalSat = gameState.satisfaction;
+
+  // お客さんの隠された性格（優先属性）による満足度ボーナス判定
+  if (currentClient.pref === 'quality' && gameState.quality >= currentClient.quality) {
+    finalSat += 15; // 品質重視のお客さんが大満足
+  } else if (currentClient.pref === 'days' && gameState.days <= currentClient.days) {
+    finalSat += 15; // 納期重視のお客さんが大満足
+  } else if (currentClient.pref === 'cost' && profit >= 20) {
+    finalSat += 15; // コスト重視のお客さんが大満足
+  }
+
+  const isDaysOk = gameState.days <= currentClient.days;
+  const isQualityOk = gameState.quality >= currentClient.quality;
   const isProfitOk = profit >= 0;
 
-  document.getElementById('res-satisfaction').textContent = `${Math.max(0, gameState.satisfaction)}%`;
+  document.getElementById('res-satisfaction').textContent = `${Math.max(0, finalSat)}%`;
   document.getElementById('res-profit').textContent = `${profit}万円`;
-  document.getElementById('res-days').textContent = `${gameState.currentDays}日（約束: ${targetOrder.days}日以内）`;
+  document.getElementById('res-days').textContent = `${gameState.days}日（目標:${currentClient.days}日）`;
+  document.getElementById('res-quality').textContent = `${gameState.quality}点（目標:${currentClient.quality}点）`;
 
   let rank = "Bランク";
-  let comment = "無事に完成しました！少し反省点もありますがナイスチャレンジ！";
+  let comment = "無事に納品できました！プロジェクト管理の基本はバッチリです！";
 
-  if (isDaysOk && isQualityOk && isProfitOk && gameState.satisfaction >= 90) {
-    rank = "👑 Sランク（伝説のリーダー）";
-    comment = "すばらしい！納期・予算・品質を完璧に守り、お客さんも大喜びです！";
+  if (isDaysOk && isQualityOk && isProfitOk && finalSat >= 95) {
+    rank = "👑 Sランク（神SEリーダー）";
+    comment = "完璧です！お客さんの隠されたニーズも見抜き、納期・予算・品質すべてで最高の成果を出しました！";
   } else if (isDaysOk && isQualityOk && isProfitOk) {
-    rank = "🥇 Aランク（プロのリーダー）";
-    comment = "見事な開発管理です！しっかり利益を出して完成させました！";
+    rank = "🥇 Aランク（一流エンジニア）";
+    comment = "素晴らしい！しっかり利益を残して要望通りのロボットを完成させました！";
   } else if (!isDaysOk || !isProfitOk) {
-    rank = "⚠️ Cランク（赤字または遅延）";
-    comment = "納期が遅れたか、予算オーバーになってしまいました... 次は頑張ろう！";
+    rank = "⚠️ Cランク（赤字または納期遅れ）";
+    comment = "納期遅れか予算オーバーが発生してしまいました... トラブル対応の計画を見直してみよう！";
   }
 
   document.getElementById('res-rank').textContent = rank;
@@ -181,7 +229,11 @@ function showScreen(screenId) {
 
 function resetGame() {
   selectedParts = { body: null, ai: null, arm: null, staff: null };
-  gameState = { satisfaction: 100, currentCost: 0, currentDays: 0, currentQuality: 0, eventHappened: false };
+  gameState = { satisfaction: 100, cost: 0, days: 0, quality: 0 };
   document.querySelectorAll('.opt-btn').forEach(btn => btn.classList.remove('selected'));
+  document.getElementById('design-event-box').style.display = 'block';
+  document.getElementById('btn-to-phase3').style.display = 'none';
+  document.getElementById('test-event-box').style.display = 'block';
+  document.getElementById('btn-to-result').style.display = 'none';
   showScreen('screen-title');
 }

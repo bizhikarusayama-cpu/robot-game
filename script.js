@@ -2,7 +2,7 @@ const clientTypes = [
   {
     name: "🏥 病院の院長さん",
     dialogue: "「患者さんのために、とにかく安全で絶対に故障しないロボットがほしいんだ。」",
-    pref: "quality", // 品質重視
+    pref: "quality",
     hints: [
       "💡 ヒント：失敗が許されない場所で使うから『品質の高さ』を一番評価してくれるよ！",
       "💡 ヒント：予算や日数がある程度かかっても、高性能なAIや頑丈な作りを喜ぶ性格だ。"
@@ -12,7 +12,7 @@ const clientTypes = [
   {
     name: "🍔 ファミレスの店長さん",
     dialogue: "「新店舗のオープン日に間に合わせたい！配膳ロボットを急ぎで頼むよ！」",
-    pref: "days", // 納期重視
+    pref: "days",
     hints: [
       "💡 ヒント：オープン日が決まっているから『約束の納期』を守ることが何より大事！",
       "💡 ヒント：機能がシンプルでも、とにかく早く納品されると大満足する性格だ。"
@@ -22,7 +22,7 @@ const clientTypes = [
   {
     name: "🎡 テーマパークの支配人さん",
     dialogue: "「子供たちが喜ぶカッコいいマスコットロボットを作ってほしいんだ！」",
-    pref: "cost", // 見た目・予算重視
+    pref: "cost",
     hints: [
       "💡 ヒント：見た目が華やかなパーツが好き！でも『予算の安さ・利益』をかなり気にするよ。",
       "💡 ヒント：無駄なコストを抑えて安く作ってあげると、とても感謝される性格だ。"
@@ -186,13 +186,12 @@ function goToResult() {
   let profit = currentClient.budget - gameState.cost;
   let finalSat = gameState.satisfaction;
 
-  // お客さんの隠された性格（優先属性）による満足度ボーナス判定
   if (currentClient.pref === 'quality' && gameState.quality >= currentClient.quality) {
-    finalSat += 15; // 品質重視のお客さんが大満足
+    finalSat += 15;
   } else if (currentClient.pref === 'days' && gameState.days <= currentClient.days) {
-    finalSat += 15; // 納期重視のお客さんが大満足
+    finalSat += 15;
   } else if (currentClient.pref === 'cost' && profit >= 20) {
-    finalSat += 15; // コスト重視のお客さんが大満足
+    finalSat += 15;
   }
 
   const isDaysOk = gameState.days <= currentClient.days;
@@ -222,9 +221,15 @@ function goToResult() {
   document.getElementById('res-comment').textContent = comment;
 }
 
+// 画面切り替え（安全装置つき）
 function showScreen(screenId) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.getElementById(screenId).classList.add('active');
+  const target = document.getElementById(screenId);
+  if (target) {
+    target.classList.add('active');
+  } else {
+    console.error("画面が見つかりませんでした:", screenId);
+  }
 }
 
 function resetGame() {

@@ -13,10 +13,15 @@ const partsData = {
   arm: [
     { name: "キャスター足", cost: 15, days: 4, quality: 15 },
     { name: "ハンドアーム", cost: 25, days: 7, quality: 30 }
+  ],
+  staff: [
+    { name: "ひよこエンジニア", cost: 10, days: 3, quality: 0 },
+    { name: "ベテランエンジニア", cost: 25, days: 0, quality: 10 },
+    { name: "天才プログラマー", cost: 45, days: -3, quality: 20 }
   ]
 };
 
-let selectedParts = { body: null, ai: null, arm: null };
+let selectedParts = { body: null, ai: null, arm: null, staff: null };
 let gameState = { satisfaction: 100, currentCost: 0, currentDays: 0, currentQuality: 0, eventHappened: false };
 
 function startGame() {
@@ -26,8 +31,7 @@ function startGame() {
 function selectPart(type, index) {
   selectedParts[type] = partsData[type][index];
   
-  // .part-group の順番（0:ボディ, 1:AI, 2:うで＆あし）で正確にボタンを取得
-  const groupIdx = type === 'body' ? 0 : type === 'ai' ? 1 : 2;
+  const groupIdx = type === 'body' ? 0 : type === 'ai' ? 1 : type === 'arm' ? 2 : 3;
   const partGroups = document.querySelectorAll('.part-group');
   const buttons = partGroups[groupIdx].querySelectorAll('.opt-btn');
 
@@ -44,6 +48,9 @@ function updateSummary() {
   if (selectedParts.body) { cost += selectedParts.body.cost; days += selectedParts.body.days; quality += selectedParts.body.quality; }
   if (selectedParts.ai) { cost += selectedParts.ai.cost; days += selectedParts.ai.days; quality += selectedParts.ai.quality; }
   if (selectedParts.arm) { cost += selectedParts.arm.cost; days += selectedParts.arm.days; quality += selectedParts.arm.quality; }
+  if (selectedParts.staff) { cost += selectedParts.staff.cost; days += selectedParts.staff.days; quality += selectedParts.staff.quality; }
+
+  days = Math.max(1, days);
 
   gameState.currentCost = cost;
   gameState.currentDays = days;
@@ -53,7 +60,7 @@ function updateSummary() {
   document.getElementById('total-days').textContent = `${days}日`;
   document.getElementById('total-quality').textContent = `${quality}点`;
 
-  const isReady = selectedParts.body && selectedParts.ai && selectedParts.arm;
+  const isReady = selectedParts.body && selectedParts.ai && selectedParts.arm && selectedParts.staff;
   document.getElementById('btn-develop').disabled = !isReady;
 }
 
@@ -173,7 +180,7 @@ function showScreen(screenId) {
 }
 
 function resetGame() {
-  selectedParts = { body: null, ai: null, arm: null };
+  selectedParts = { body: null, ai: null, arm: null, staff: null };
   gameState = { satisfaction: 100, currentCost: 0, currentDays: 0, currentQuality: 0, eventHappened: false };
   document.querySelectorAll('.opt-btn').forEach(btn => btn.classList.remove('selected'));
   showScreen('screen-title');

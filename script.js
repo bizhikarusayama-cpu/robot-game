@@ -1,6 +1,7 @@
 const clientTypes = [
   {
-    name: "🏥 病院の院長さん",
+    name: "病院の院長さん",
+    avatar: "👨‍⚕️",
     dialogue: "「患者さんのために、とにかく安全で絶対に故障しないロボットがほしいんだ。」",
     pref: "quality",
     hints: [
@@ -10,7 +11,8 @@ const clientTypes = [
     budget: 130, days: 35, quality: 85
   },
   {
-    name: "🍔 ファミレスの店長さん",
+    name: "ファミレスの店長さん",
+    avatar: "👨‍🍳",
     dialogue: "「新店舗のオープン日に間に合わせたい！配膳ロボットを急ぎで頼むよ！」",
     pref: "days",
     hints: [
@@ -20,7 +22,8 @@ const clientTypes = [
     budget: 95, days: 22, quality: 60
   },
   {
-    name: "🎡 テーマパークの支配人さん",
+    name: "テーマパークの支配人さん",
+    avatar: "🎩",
     dialogue: "「子供たちが喜ぶカッコいいマスコットロボットを作ってほしいんだ！」",
     pref: "cost",
     hints: [
@@ -31,47 +34,73 @@ const clientTypes = [
   }
 ];
 
+const faces = ["😐", "🙂", "😄"];
+
 const partsData = {
   body: [
-    { name: "ノーマルボディ", cost: 20, days: 5, quality: 20 },
-    { name: "ハイパワーボディ", cost: 40, days: 10, quality: 40 }
+    { name: "ノーマルボディ", cost: 20, days: 5, quality: 20, icon: "🚙" },
+    { name: "ハイパワーボディ", cost: 40, days: 10, quality: 40, icon: "🛡️" }
   ],
   ai: [
-    { name: "おそうじAI", cost: 20, days: 6, quality: 25 },
-    { name: "おしゃべりAI", cost: 30, days: 8, quality: 35 },
-    { name: "万能AI", cost: 45, days: 12, quality: 50 }
+    { name: "おそうじAI", cost: 20, days: 6, quality: 25, icon: "🧹" },
+    { name: "おしゃべりAI", cost: 30, days: 8, quality: 35, icon: "💬" },
+    { name: "万能AI", cost: 45, days: 12, quality: 50, icon: "🌟" }
   ],
   arm: [
-    { name: "キャスター足", cost: 15, days: 4, quality: 15 },
-    { name: "ハンドアーム", cost: 25, days: 7, quality: 30 }
+    { name: "プラスチックの腕＆キャスター足", cost: 15, days: 4, quality: 15, icon: "🦿" },
+    { name: "メカアーム＆万能キャタピラー", cost: 25, days: 7, quality: 30, icon: "🦾" }
   ],
   staff: [
-    { name: "ひよこエンジニア", cost: 10, days: 3, quality: 0 },
-    { name: "ベテランエンジニア", cost: 25, days: 0, quality: 10 },
-    { name: "天才プログラマー", cost: 45, days: -3, quality: 20 }
+    { name: "ひよこエンジニア", cost: 10, days: 3, quality: 0, icon: "🐣" },
+    { name: "ベテランエンジニア", cost: 25, days: 0, quality: 10, icon: "👔" },
+    { name: "天才プログラマー", cost: 45, days: -3, quality: 20, icon: "⚡" }
   ]
 };
 
 let currentClient = null;
 let selectedParts = { body: null, ai: null, arm: null, staff: null };
-let gameState = { satisfaction: 100, cost: 0, days: 0, quality: 0 };
+let gameState = { satisfaction: 100, cost: 0, days: 0, quality: 0, questionCount: 0 };
 let hintIndex = 0;
 
 function startGame() {
   currentClient = clientTypes[Math.floor(Math.random() * clientTypes.length)];
+  document.getElementById('client-avatar').textContent = currentClient.avatar;
   document.getElementById('client-name').textContent = currentClient.name;
   document.getElementById('client-dialogue').textContent = currentClient.dialogue;
   document.getElementById('target-budget').textContent = `${currentClient.budget}万円`;
   document.getElementById('target-days').textContent = `${currentClient.days}日以内`;
   document.getElementById('target-quality').textContent = `${currentClient.quality}点以上`;
-  document.getElementById('hint-text').textContent = "ボタンを押すと、お客さんの詳しい要望や隠された性格のヒントが聞けます。";
+  
+  // 初期リセット
+  gameState.questionCount = 0;
+  gameState.satisfaction = 100;
+  document.getElementById('client-face').textContent = faces[0];
+  document.getElementById('ask-count-text').textContent = "あと2回";
+  document.getElementById('btn-ask').disabled = false;
+  document.getElementById('hint-text').textContent = "質問すると、隠された好みや性格のヒントが聞けて満足度がアップします！";
   hintIndex = 0;
 
+  resetSelectedParts();
   showScreen('screen-phase1');
 }
 
 function askClient() {
-  document.getElementById('hint-text').textContent = currentClient.hints[hintIndex % currentClient.hints.length];
+  if (gameState.questionCount >= 2) return;
+
+  gameState.questionCount++;
+  gameState.satisfaction += 5; // 丁寧なヒアリングで満足度+5%
+  
+  // 表情の変化 ( 0:😐 -> 1:🙂 -> 2:😄 )
+  document.getElementById('client-face').textContent = faces[gameState.questionCount];
+  
+  const remain = 2 - gameState.questionCount;
+  document.getElementById('ask-count-text').textContent = remain > 0 ? `あと${remain}回` : "質問終了";
+
+  if (gameState.questionCount >= 2) {
+    document.getElementById('btn-ask').disabled = true;
+  }
+
+  document.getElementById('hint-text').textContent = `${currentClient.hints[hintIndex % currentClient.hints.length]} （ごきげん度アップ！満足度+5%）`;
   hintIndex++;
 }
 
@@ -135,6 +164,11 @@ function handleDesignChoice(choice) {
 
 function goToPhase3() {
   showScreen('screen-phase3');
+  
+  // 開発中のロボット表示の更新
+  const robotText = `${selectedParts.body.icon} ${selectedParts.body.name} + ${selectedParts.ai.icon} ${selectedParts.ai.name} + ${selectedParts.arm.icon} ${selectedParts.arm.name}`;
+  document.getElementById('dev-robot-parts-text').textContent = robotText;
+
   let day = 0;
   const totalDays = gameState.days;
   const progressBar = document.getElementById('progress-bar');
@@ -198,6 +232,10 @@ function goToResult() {
   const isQualityOk = gameState.quality >= currentClient.quality;
   const isProfitOk = profit >= 0;
 
+  // 完成イラスト・名称バッジの生成
+  document.getElementById('final-robot-illustration').textContent = `${selectedParts.body.icon}${selectedParts.arm.icon}`;
+  document.getElementById('final-robot-name').textContent = `「${selectedParts.body.name} × ${selectedParts.ai.name}」`;
+
   document.getElementById('res-satisfaction').textContent = `${Math.max(0, finalSat)}%`;
   document.getElementById('res-profit').textContent = `${profit}万円`;
   document.getElementById('res-days').textContent = `${gameState.days}日（目標:${currentClient.days}日）`;
@@ -221,24 +259,27 @@ function goToResult() {
   document.getElementById('res-comment').textContent = comment;
 }
 
-// 画面切り替え（安全装置つき）
 function showScreen(screenId) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   const target = document.getElementById(screenId);
   if (target) {
     target.classList.add('active');
-  } else {
-    console.error("画面が見つかりませんでした:", screenId);
   }
 }
 
-function resetGame() {
+function resetSelectedParts() {
   selectedParts = { body: null, ai: null, arm: null, staff: null };
-  gameState = { satisfaction: 100, cost: 0, days: 0, quality: 0 };
+  gameState.cost = 0;
+  gameState.days = 0;
+  gameState.quality = 0;
   document.querySelectorAll('.opt-btn').forEach(btn => btn.classList.remove('selected'));
+  updateSummary(); // 画面の合計（費用・日数・品質）を0にクリアし、ボタンをdisabledに設定
+}
+
+function resetGame() {
   document.getElementById('design-event-box').style.display = 'block';
   document.getElementById('btn-to-phase3').style.display = 'none';
   document.getElementById('test-event-box').style.display = 'block';
   document.getElementById('btn-to-result').style.display = 'none';
-  showScreen('screen-title');
+  startGame();
 }

@@ -23,7 +23,7 @@
       </div>
     </div>
 
-    <!-- 2. 依頼確認・パーツ選択画面 -->
+    <!-- 2. 依頼確認・パーツ＆スタッフ選択画面 -->
     <div id="screen-select" class="screen">
       <div class="card order-card">
         <h3>📋 お客さんからの依頼内容</h3>
@@ -35,7 +35,7 @@
       </div>
 
       <div class="parts-section">
-        <h3>🛠️ ロボットのパーツを選ぼう</h3>
+        <h3>🛠️ パーツとスタッフを選ぼう</h3>
 
         <div class="part-group">
           <h4>1. ボディ（体）</h4>
@@ -72,6 +72,22 @@
             </button>
             <button class="opt-btn" onclick="selectPart('arm', 1)">
               <strong>ハンドアーム</strong><br>💰25万円 / ⏱️7日 / ⭐30点
+            </button>
+          </div>
+        </div>
+
+        <!-- 追加：スタッフ選択 -->
+        <div class="part-group">
+          <h4>4. つくるスタッフ（開発者）</h4>
+          <div class="options">
+            <button class="opt-btn" onclick="selectPart('staff', 0)">
+              <strong>ひよこエンジニア</strong><br>💰10万円 / ⏱️+3日 / ⭐0点
+            </button>
+            <button class="opt-btn" onclick="selectPart('staff', 1)">
+              <strong>ベテランエンジニア</strong><br>💰25万円 / ⏱️+0日 / ⭐10点
+            </button>
+            <button class="opt-btn" onclick="selectPart('staff', 2)">
+              <strong>天才プログラマー</strong><br>💰45万円 / ⏱️-3日 / ⭐20点
             </button>
           </div>
         </div>

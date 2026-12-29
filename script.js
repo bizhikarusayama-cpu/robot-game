@@ -26,8 +26,11 @@ function startGame() {
 function selectPart(type, index) {
   selectedParts[type] = partsData[type][index];
   
-  const groupIdx = type === 'body' ? 1 : type === 'ai' ? 2 : 3;
-  const buttons = document.querySelectorAll(`.part-group:nth-child(${groupIdx}) .opt-btn`);
+  // .part-group の順番（0:ボディ, 1:AI, 2:うで＆あし）で正確にボタンを取得
+  const groupIdx = type === 'body' ? 0 : type === 'ai' ? 1 : 2;
+  const partGroups = document.querySelectorAll('.part-group');
+  const buttons = partGroups[groupIdx].querySelectorAll('.opt-btn');
+
   buttons.forEach((btn, idx) => {
     if (idx === index) btn.classList.add('selected');
     else btn.classList.remove('selected');

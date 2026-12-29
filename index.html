@@ -10,136 +10,147 @@
   <div class="game-container">
     <header>
       <h1>🤖 めざせ！ロボット開発の達人</h1>
-      <p class="subtitle">お客さんの要望にこたえて、最高のロボットを作ろう！</p>
+      <p class="subtitle">要件定義・設計・開発・テストをマスターしよう！</p>
     </header>
 
     <!-- 1. タイトル画面 -->
     <div id="screen-title" class="screen active">
       <div class="card">
-        <h2>ゲームのあらすじ</h2>
-        <p>あなたはロボット開発チームのリーダー！<br>お客さんからロボット作りの依頼が届きました。</p>
-        <p>使える<strong>「予算（お金）」</strong>と<strong>「納期（日数）」</strong>を守りながら、トラブルを乗り越えてロボットを完成させよう！</p>
-        <button class="btn btn-primary" onclick="startGame()">ゲームスタート！</button>
+        <h2>ゲームの流れ</h2>
+        <p>あなたはシステムエンジニア（SE）のリーダー！<br>4つの工程を進めてお客さんのロボットを完成させよう。</p>
+        <ul style="text-align: left; margin: 15px 25px; line-height: 1.6;">
+          <li><strong>①要件定義：</strong>お客さんに質問して欲しい機能や性格をヒアリング！パーツとスタッフを選ぼう。</li>
+          <li><strong>②設計：</strong>予算削減や遅延トラブルを上手にかわそう！</li>
+          <li><strong>③開発：</strong>ロボットの組み立てとプログラミング！</li>
+          <li><strong>④テスト：</strong>追加要望やスタッフの休職に交渉で立ち向かおう！</li>
+        </ul>
+        <button class="btn btn-primary" onclick="startGame()">受託開発をスタート！</button>
       </div>
     </div>
 
-    <!-- 2. 依頼確認・パーツ＆スタッフ選択画面 -->
-    <div id="screen-select" class="screen">
+    <!-- 2. 工程1：要件定義画面 -->
+    <div id="screen-phase1" class="screen">
       <div class="card order-card">
-        <h3>📋 お客さんからの依頼内容</h3>
+        <h3 id="client-name">🏥 お客さんからの依頼</h3>
+        <p id="client-dialogue" class="dialogue-box">「メッセージ」</p>
+        
+        <div class="interview-box">
+          <button class="btn btn-secondary" onclick="askClient()">💬 お客さんに質問してみる（ヒントを聞く）</button>
+          <p id="hint-text" class="hint-output">ボタンを押すと、お客さんの詳しい要望や隠された性格のヒントが聞けます。</p>
+        </div>
+
         <div class="status-grid">
-          <div class="status-box"><span>使えるお金（予算）</span><strong id="target-budget">100万円</strong></div>
-          <div class="status-box"><span>約束の日数（納期）</span><strong id="target-days">30日以内</strong></div>
-          <div class="status-box"><span>求める品質（点数）</span><strong id="target-quality">70点以上</strong></div>
+          <div class="status-box"><span>使える予算</span><strong id="target-budget">100万円</strong></div>
+          <div class="status-box"><span>目標の納期</span><strong id="target-days">30日以内</strong></div>
+          <div class="status-box"><span>目標の品質</span><strong id="target-quality">70点以上</strong></div>
         </div>
       </div>
 
       <div class="parts-section">
-        <h3>🛠️ パーツとスタッフを選ぼう</h3>
+        <h3>🛠️ 【要件定義】パーツとスタッフの決定</h3>
 
         <div class="part-group">
           <h4>1. ボディ（体）</h4>
           <div class="options">
-            <button class="opt-btn" onclick="selectPart('body', 0)">
-              <strong>ノーマルボディ</strong><br>💰20万円 / ⏱️5日 / ⭐20点
-            </button>
-            <button class="opt-btn" onclick="selectPart('body', 1)">
-              <strong>ハイパワーボディ</strong><br>💰40万円 / ⏱️10日 / ⭐40点
-            </button>
+            <button class="opt-btn" onclick="selectPart('body', 0)"><strong>ノーマルボディ</strong><br>💰20万円 / ⏱️5日 / ⭐20点</button>
+            <button class="opt-btn" onclick="selectPart('body', 1)"><strong>ハイパワーボディ</strong><br>💰40万円 / ⏱️10日 / ⭐40点</button>
           </div>
         </div>
 
         <div class="part-group">
-          <h4>2. AI（頭脳・機能）</h4>
+          <h4>2. AI（機能）</h4>
           <div class="options">
-            <button class="opt-btn" onclick="selectPart('ai', 0)">
-              <strong>おそうじAI</strong><br>💰20万円 / ⏱️6日 / ⭐25点
-            </button>
-            <button class="opt-btn" onclick="selectPart('ai', 1)">
-              <strong>おしゃべりAI</strong><br>💰30万円 / ⏱️8日 / ⭐35点
-            </button>
-            <button class="opt-btn" onclick="selectPart('ai', 2)">
-              <strong>万能AI</strong><br>💰45万円 / ⏱️12日 / ⭐50点
-            </button>
+            <button class="opt-btn" onclick="selectPart('ai', 0)"><strong>おそうじAI</strong><br>💰20万円 / ⏱️6日 / ⭐25点</button>
+            <button class="opt-btn" onclick="selectPart('ai', 1)"><strong>おしゃべりAI</strong><br>💰30万円 / ⏱️8日 / ⭐35点</button>
+            <button class="opt-btn" onclick="selectPart('ai', 2)"><strong>万能AI</strong><br>💰45万円 / ⏱️12日 / ⭐50点</button>
           </div>
         </div>
 
         <div class="part-group">
-          <h4>3. うで＆あし（作業・移動）</h4>
+          <h4>3. うで＆あし</h4>
           <div class="options">
-            <button class="opt-btn" onclick="selectPart('arm', 0)">
-              <strong>キャスター足</strong><br>💰15万円 / ⏱️4日 / ⭐15点
-            </button>
-            <button class="opt-btn" onclick="selectPart('arm', 1)">
-              <strong>ハンドアーム</strong><br>💰25万円 / ⏱️7日 / ⭐30点
-            </button>
+            <button class="opt-btn" onclick="selectPart('arm', 0)"><strong>キャスター足</strong><br>💰15万円 / ⏱️4日 / ⭐15点</button>
+            <button class="opt-btn" onclick="selectPart('arm', 1)"><strong>ハンドアーム</strong><br>💰25万円 / ⏱️7日 / ⭐30点</button>
           </div>
         </div>
 
-        <!-- 追加：スタッフ選択 -->
         <div class="part-group">
-          <h4>4. つくるスタッフ（開発者）</h4>
+          <h4>4. 開発スタッフ</h4>
           <div class="options">
-            <button class="opt-btn" onclick="selectPart('staff', 0)">
-              <strong>ひよこエンジニア</strong><br>💰10万円 / ⏱️+3日 / ⭐0点
-            </button>
-            <button class="opt-btn" onclick="selectPart('staff', 1)">
-              <strong>ベテランエンジニア</strong><br>💰25万円 / ⏱️+0日 / ⭐10点
-            </button>
-            <button class="opt-btn" onclick="selectPart('staff', 2)">
-              <strong>天才プログラマー</strong><br>💰45万円 / ⏱️-3日 / ⭐20点
-            </button>
+            <button class="opt-btn" onclick="selectPart('staff', 0)"><strong>ひよこエンジニア</strong><br>💰10万円 / ⏱️+3日 / ⭐0点</button>
+            <button class="opt-btn" onclick="selectPart('staff', 1)"><strong>ベテランエンジニア</strong><br>💰25万円 / ⏱️+0日 / ⭐10点</button>
+            <button class="opt-btn" onclick="selectPart('staff', 2)"><strong>天才プログラマー</strong><br>💰45万円 / ⏱️-3日 / ⭐20点</button>
           </div>
         </div>
       </div>
 
       <div class="card current-summary">
-        <h3>📊 現在の計画</h3>
-        <p>合計費用: <strong id="total-cost">0万円</strong> / 100万円</p>
-        <p>合計日数: <strong id="total-days">0日</strong> / 30日</p>
-        <p>予想品質: <strong id="total-quality">0点</strong> / 70点</p>
-        <button id="btn-develop" class="btn btn-success" onclick="startDevelopment()" disabled>開発をスタートする！</button>
+        <h3>📊 計画の合計</h3>
+        <p>費用: <strong id="total-cost">0万円</strong> | 日数: <strong id="total-days">0日</strong> | 品質: <strong id="total-quality">0点</strong></p>
+        <button id="btn-to-phase2" class="btn btn-success" onclick="goToPhase2()" disabled>要件定義を完了して【設計工程】へ！</button>
       </div>
     </div>
 
-    <!-- 3. 開発中画面 -->
-    <div id="screen-dev" class="screen">
+    <!-- 3. 工程2：設計画面 -->
+    <div id="screen-phase2" class="screen">
       <div class="card">
-        <h2>⚙️ ロボットを作っています...</h2>
+        <h2>📐 【工程2：設計】基本設計とトラブル対応</h2>
+        <p>システム構成図と設計書を作成しています...</p>
+        <div id="design-event-box" class="event-card red-border">
+          <h3 id="design-event-title">🚨 会社の予算削減命令！</h3>
+          <p id="design-event-desc">会社の経営の都合で、このプロジェクトの予算を15万円カットするように命令されました！どう対応する？</p>
+          <div class="choice-group">
+            <button class="btn btn-choice" onclick="handleDesignChoice('A')">【A】設計を見直して無駄な費用を削る（費用-15万円 / 開発期間+2日）</button>
+            <button class="btn btn-choice" onclick="handleDesignChoice('B')">【B】会社に交渉して予算を守る（成功率50%！失敗すると満足度低下）</button>
+          </div>
+        </div>
+        <button id="btn-to-phase3" class="btn btn-success" onclick="goToPhase3()" style="display:none;">設計完了！【開発工程】に進む</button>
+      </div>
+    </div>
+
+    <!-- 4. 工程3：開発画面 -->
+    <div id="screen-phase3" class="screen">
+      <div class="card">
+        <h2>⚙️ 【工程3：開発】プログラミング＆組み立て</h2>
         <div class="progress-bar-bg">
           <div id="progress-bar" class="progress-bar-fill"></div>
         </div>
-        <p id="dev-status-text">開発進行中...（<span id="current-day">0</span>日目）</p>
+        <p id="dev-status-text">ロボットを開発中...（<span id="current-day">0</span>日目）</p>
       </div>
     </div>
 
-    <!-- 交渉モーダル -->
-    <div id="modal-event" class="modal">
-      <div class="modal-content card">
-        <h2 id="event-title">🚨 大変だ！トラブルが発生！</h2>
-        <p id="event-desc">説明文がここに入ります。</p>
-        <div class="negotiation-box">
-          <h3>どうやって交渉する？</h3>
-          <button class="btn btn-choice" onclick="handleChoice('A')">【A】お願いをそのまま全部受ける（満足度アップ！でも納期や予算がピンチ）</button>
-          <button class="btn btn-choice" onclick="handleChoice('B')">【B】条件を調整して話し合う（成功すれば平和解決！）</button>
-          <button class="btn btn-choice" onclick="handleChoice('C')">【C】キッパリ断る（満足度は下がるが、計画を守る）</button>
+    <!-- 5. 工程4：テスト画面 -->
+    <div id="screen-phase4" class="screen">
+      <div class="card">
+        <h2>🧪 【工程4：テスト】動作検証と最終交渉</h2>
+        <p>完成したロボットの動作テストを実施中...</p>
+        <div id="test-event-box" class="event-card yellow-border">
+          <h3 id="test-event-title">🚨 お客さんからの急な追加要望！</h3>
+          <p id="test-event-desc">テストを見たお客さんが『やっぱり音声認識機能も追加して！』と言ってきました。</p>
+          <div class="choice-group">
+            <button class="btn btn-choice" onclick="handleTestChoice('A')">【A】無料で追加を引き受ける（満足度大大アップ！でも納期+4日・コスト+10万）</button>
+            <button class="btn btn-choice" onclick="handleTestChoice('B')">【B】有料・納期延長で交渉する（交渉成功なら満足度維持＆追加予算GET）</button>
+            <button class="btn btn-choice" onclick="handleTestChoice('C')">【C】仕様書通りだと断る（満足度ダウン、でも計画死守）</button>
+          </div>
         </div>
+        <button id="btn-to-result" class="btn btn-success" onclick="goToResult()" style="display:none;">テスト完了！【納品・結果発表】へ</button>
       </div>
     </div>
 
-    <!-- 4. 結果画面 -->
+    <!-- 6. 結果画面 -->
     <div id="screen-result" class="screen">
       <div class="card">
-        <h2>🎉 ロボットが完成しました！</h2>
+        <h2>🎉 ロボット納品完了！</h2>
         <div class="result-details">
-          <p>満足度: <strong id="res-satisfaction">100%</strong></p>
+          <p>お客さんの満足度: <strong id="res-satisfaction">100%</strong></p>
           <p>残ったお金（利益）: <strong id="res-profit">0万円</strong></p>
-          <p>かかった日数: <strong id="res-days">0日</strong></p>
+          <p>合計開発日数: <strong id="res-days">0日</strong></p>
+          <p>最終ロボット品質: <strong id="res-quality">0点</strong></p>
           <hr style="margin: 15px 0;">
-          <h3 id="res-rank">評価: Aランク</h3>
-          <p id="res-comment">コメントがここに入ります。</p>
+          <h3 id="res-rank">評価: Sランク</h3>
+          <p id="res-comment">コメントが入ります。</p>
         </div>
-        <button class="btn btn-primary" onclick="resetGame()">もう一度チャレンジ！</button>
+        <button class="btn btn-primary" onclick="resetGame()">次のお客さんの依頼を受ける！</button>
       </div>
     </div>
   </div>

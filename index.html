@@ -19,7 +19,7 @@
         <h2>ゲームの流れ</h2>
         <p>あなたはシステムエンジニア（SE）のリーダー！<br>4つの工程を進めてお客さんのロボットを完成させよう。</p>
         <ul style="text-align: left; margin: 15px 25px; line-height: 1.6;">
-          <li><strong>①要件定義：</strong>お客さんに質問して欲しい機能や性格をヒアリング！パーツとスタッフを選ぼう。</li>
+          <li><strong>①要件定義：</strong>質問でお客さんを笑顔にして満足度UP！パーツとスタッフを選ぼう。</li>
           <li><strong>②設計：</strong>予算削減や遅延トラブルを上手にかわそう！</li>
           <li><strong>③開発：</strong>ロボットの組み立てとプログラミング！</li>
           <li><strong>④テスト：</strong>追加要望やスタッフの休職に交渉で立ち向かおう！</li>
@@ -31,12 +31,18 @@
     <!-- 2. 工程1：要件定義画面 -->
     <div id="screen-phase1" class="screen">
       <div class="card order-card">
-        <h3 id="client-name">🏥 お客さんからの依頼</h3>
+        <div class="client-header">
+          <span id="client-avatar" class="avatar-icon">👨‍⚕️</span>
+          <div>
+            <h3 id="client-name">病院の院長さん</h3>
+            <div class="mood-box">ごきげん度: <span id="client-face" class="face-icon">😐</span> <small>(質問すると笑顔に！)</small></div>
+          </div>
+        </div>
         <p id="client-dialogue" class="dialogue-box">「メッセージ」</p>
         
         <div class="interview-box">
-          <button class="btn btn-secondary" onclick="askClient()">💬 お客さんに質問してみる（ヒントを聞く）</button>
-          <p id="hint-text" class="hint-output">ボタンを押すと、お客さんの詳しい要望や隠された性格のヒントが聞けます。</p>
+          <button id="btn-ask" class="btn btn-secondary" onclick="askClient()">💬 お客さんに質問する (<span id="ask-count-text">あと2回</span>)</button>
+          <p id="hint-text" class="hint-output">質問すると、隠された好みや性格のヒントが聞けて満足度がアップします！</p>
         </div>
 
         <div class="status-grid">
@@ -50,36 +56,36 @@
         <h3>🛠️ 【要件定義】パーツとスタッフの決定</h3>
 
         <div class="part-group">
-          <h4>1. ボディ（体）</h4>
+          <h4>1. ボディ（体） 📦</h4>
           <div class="options">
-            <button class="opt-btn" onclick="selectPart('body', 0)"><strong>ノーマルボディ</strong><br>💰20万円 / ⏱️5日 / ⭐20点</button>
-            <button class="opt-btn" onclick="selectPart('body', 1)"><strong>ハイパワーボディ</strong><br>💰40万円 / ⏱️10日 / ⭐40点</button>
+            <button class="opt-btn" onclick="selectPart('body', 0)"><strong>🚙 ノーマルボディ</strong><br>💰20万円 / ⏱️5日 / ⭐20点</button>
+            <button class="opt-btn" onclick="selectPart('body', 1)"><strong>🛡️ ハイパワーボディ</strong><br>💰40万円 / ⏱️10日 / ⭐40点</button>
           </div>
         </div>
 
         <div class="part-group">
-          <h4>2. AI（機能）</h4>
+          <h4>2. AI（頭脳・機能） 🧠</h4>
           <div class="options">
-            <button class="opt-btn" onclick="selectPart('ai', 0)"><strong>おそうじAI</strong><br>💰20万円 / ⏱️6日 / ⭐25点</button>
-            <button class="opt-btn" onclick="selectPart('ai', 1)"><strong>おしゃべりAI</strong><br>💰30万円 / ⏱️8日 / ⭐35点</button>
-            <button class="opt-btn" onclick="selectPart('ai', 2)"><strong>万能AI</strong><br>💰45万円 / ⏱️12日 / ⭐50点</button>
+            <button class="opt-btn" onclick="selectPart('ai', 0)"><strong>🧹 おそうじAI</strong><br>💰20万円 / ⏱️6日 / ⭐25点</button>
+            <button class="opt-btn" onclick="selectPart('ai', 1)"><strong>💬 おしゃべりAI</strong><br>💰30万円 / ⏱️8日 / ⭐35点</button>
+            <button class="opt-btn" onclick="selectPart('ai', 2)"><strong>🌟 万能AI</strong><br>💰45万円 / ⏱️12日 / ⭐50点</button>
           </div>
         </div>
 
         <div class="part-group">
-          <h4>3. うで＆あし</h4>
+          <h4>3. うで＆あし 🦾</h4>
           <div class="options">
-            <button class="opt-btn" onclick="selectPart('arm', 0)"><strong>キャスター足</strong><br>💰15万円 / ⏱️4日 / ⭐15点</button>
-            <button class="opt-btn" onclick="selectPart('arm', 1)"><strong>ハンドアーム</strong><br>💰25万円 / ⏱️7日 / ⭐30点</button>
+            <button class="opt-btn" onclick="selectPart('arm', 0)"><strong>🦿 プラスチックの腕＆キャスター足</strong><br>💰15万円 / ⏱️4日 / ⭐15点</button>
+            <button class="opt-btn" onclick="selectPart('arm', 1)"><strong>🦾 メカアーム＆万能キャタピラー</strong><br>💰25万円 / ⏱️7日 / ⭐30点</button>
           </div>
         </div>
 
         <div class="part-group">
-          <h4>4. 開発スタッフ</h4>
+          <h4>4. 開発スタッフ 👨‍💻</h4>
           <div class="options">
-            <button class="opt-btn" onclick="selectPart('staff', 0)"><strong>ひよこエンジニア</strong><br>💰10万円 / ⏱️+3日 / ⭐0点</button>
-            <button class="opt-btn" onclick="selectPart('staff', 1)"><strong>ベテランエンジニア</strong><br>💰25万円 / ⏱️+0日 / ⭐10点</button>
-            <button class="opt-btn" onclick="selectPart('staff', 2)"><strong>天才プログラマー</strong><br>💰45万円 / ⏱️-3日 / ⭐20点</button>
+            <button class="opt-btn" onclick="selectPart('staff', 0)"><strong>🐣 ひよこエンジニア</strong><br>💰10万円 / ⏱️+3日 / ⭐0点</button>
+            <button class="opt-btn" onclick="selectPart('staff', 1)"><strong>👔 ベテランエンジニア</strong><br>💰25万円 / ⏱️+0日 / ⭐10点</button>
+            <button class="opt-btn" onclick="selectPart('staff', 2)"><strong>⚡ 天才プログラマー</strong><br>💰45万円 / ⏱️-3日 / ⭐20点</button>
           </div>
         </div>
       </div>
@@ -112,6 +118,10 @@
     <div id="screen-phase3" class="screen">
       <div class="card">
         <h2>⚙️ 【工程3：開発】プログラミング＆組み立て</h2>
+        <div class="robot-preview-box">
+          <span id="dev-robot-icon" class="robot-big-icon">🤖</span>
+          <p id="dev-robot-parts-text">組み立て中...</p>
+        </div>
         <div class="progress-bar-bg">
           <div id="progress-bar" class="progress-bar-fill"></div>
         </div>
@@ -141,6 +151,10 @@
     <div id="screen-result" class="screen">
       <div class="card">
         <h2>🎉 ロボット納品完了！</h2>
+        <div class="robot-result-badge">
+          <div id="final-robot-illustration" class="robot-illustration">🤖</div>
+          <p id="final-robot-name" style="font-weight:bold; margin-top:5px;">カスタムロボット</p>
+        </div>
         <div class="result-details">
           <p>お客さんの満足度: <strong id="res-satisfaction">100%</strong></p>
           <p>残ったお金（利益）: <strong id="res-profit">0万円</strong></p>

@@ -90,9 +90,7 @@ function askClient() {
   gameState.questionCount++;
   gameState.satisfaction += 5; // 丁寧なヒアリングで満足度+5%
   
-  // 表情の変化 ( 0:😐 -> 1:🙂 -> 2:😄 )
   document.getElementById('client-face').textContent = faces[gameState.questionCount];
-  
   const remain = 2 - gameState.questionCount;
   document.getElementById('ask-count-text').textContent = remain > 0 ? `あと${remain}回` : "質問終了";
 
@@ -139,25 +137,81 @@ function updateSummary() {
   document.getElementById('btn-to-phase2').disabled = !isReady;
 }
 
-function goToPhase2() {
-  showScreen('screen-phase2');
+// 要件定義から設計へのプログレスバー移行
+function startPhase1To2Transition() {
+  showScreen('screen-transition-1-2');
+  let p = 0;
+  const bar = document.getElementById('transition-bar');
+  const timer = setInterval(() => {
+    p += 10;
+    bar.style.width = `${p}%`;
+    if (p >= 100) {
+      clearInterval(timer);
+      setTimeout(goToPhase2, 300);
+    }
+  }, 100);
 }
 
-function handleDesignChoice(choice) {
+function goToPhase2() {
+  showScreen('screen-phase2');
+  setupRandomDesignEvent();
+}
+
+// 設計工程でのランダムイベント生成（予算カット or 品質トラブル）
+function setupRandomDesignEvent() {
   const box = document.getElementById('design-event-box');
-  if (choice === 'A') {
+  const title = document.getElementById('design-event-title');
+  const desc = document.getElementById('design-event-desc');
+  const choices = document.getElementById('design-choices');
+  choices.innerHTML = "";
+
+  const isBudgetCut = Math.random() < 0.5;
+
+  if (isBudgetCut) {
+    title.textContent = "🚨 会社の予算削減命令！";
+    desc.textContent = "会社の都合により、プロジェクト予算を15万円カットするよう命令されました！";
+    choices.innerHTML = `
+      <button class="btn btn-choice" onclick="handleDesignChoice('budget_A')">【A】設計を見直してコスト削減（費用-15万円 / 納期+2日）</button>
+      <button class="btn btn-choice" onclick="handleDesignChoice('budget_B')">【B】会社に直談判して予算を守る（成功率50%！失敗すると納期遅延）</button>
+    `;
+  } else {
+    title.textContent = "🚨 設計段階で品質トラブル発覚！";
+    desc.textContent = "選んだパーツ同士の相性に問題が見つかり、このままだとエラーが起きる可能性があります！";
+    choices.innerHTML = `
+      <button class="btn btn-choice" onclick="handleDesignChoice('quality_A')">【A】納期を伸ばしてじっくり修正する（納期+4日 / 品質+10点）</button>
+      <button class="btn btn-choice" onclick="handleDesignChoice('quality_B')">【B】このまま進めてスケジュール優先（品質-15点）</button>
+      <button class="btn btn-choice" onclick="handleDesignChoice('quality_C')">【C】追加コストで外部エキスパートに頼む（費用+15万円）</button>
+    `;
+  }
+}
+
+function handleDesignChoice(type) {
+  const box = document.getElementById('design-event-box');
+
+  if (type === 'budget_A') {
     gameState.cost -= 15;
     gameState.days += 2;
-    alert("👌 設計を見直して15万円のコスト削減に成功！でも調整に2日余計にかかりました。");
-  } else if (choice === 'B') {
+    alert("👌 設計を見直してコスト削減に成功！ですが調整に2日多くかかりました。");
+  } else if (type === 'budget_B') {
     if (Math.random() < 0.5) {
       alert("🎉 会社との交渉に成功！予算を削られずに済みました！");
     } else {
-      alert("😭 交渉失敗... 会社から怒られて開発が遅れ、満足度も少し下がりました。（納期+3日 / 満足度-10%）");
+      alert("😭 交渉失敗... 会社から怒られて開発が遅れました。（納期+3日 / 満足度-10%）");
       gameState.days += 3;
       gameState.satisfaction -= 10;
     }
+  } else if (type === 'quality_A') {
+    gameState.days += 4;
+    gameState.quality += 10;
+    alert("🔧 丁寧に修正を行ったため、品質が10点上がりました！（納期+4日）");
+  } else if (type === 'quality_B') {
+    gameState.quality -= 15;
+    alert("⚡ スケジュールを優先してそのまま進めました。（品質-15点）");
+  } else if (type === 'quality_C') {
+    gameState.cost += 15;
+    alert("💰 専門家のサポートを受け、品質を保ったまま設計完了！（費用+15万円）");
   }
+
   box.style.display = 'none';
   document.getElementById('btn-to-phase3').style.display = 'block';
 }
@@ -165,7 +219,6 @@ function handleDesignChoice(choice) {
 function goToPhase3() {
   showScreen('screen-phase3');
   
-  // 開発中のロボット表示の更新
   const robotText = `${selectedParts.body.icon} ${selectedParts.body.name} + ${selectedParts.ai.icon} ${selectedParts.ai.name} + ${selectedParts.arm.icon} ${selectedParts.arm.name}`;
   document.getElementById('dev-robot-parts-text').textContent = robotText;
 
@@ -228,13 +281,32 @@ function goToResult() {
     finalSat += 15;
   }
 
+  // --- QCD得点算出 ---
+  // Quality(Q): 目標対比の達成度 (100点満点)
+  let qScore = Math.min(100, Math.max(0, Math.round((gameState.quality / currentClient.quality) * 100)));
+  
+  // Cost(C): 利益額による評価 (利益20万で100点、赤字で減点)
+  let cScore = Math.min(100, Math.max(0, 75 + Math.round(profit * 1.2)));
+
+  // Delivery(D): 納期遵守による評価 (目標日以内なら100点、遅れ1日につき-10点)
+  let delay = Math.max(0, gameState.days - currentClient.days);
+  let dScore = Math.min(100, Math.max(0, 100 - (delay * 10)));
+
+  // QCD総合平均点
+  let qcdTotal = Math.round((qScore + cScore + dScore) / 3);
+
+  document.getElementById('res-qcd-total').textContent = qcdTotal;
+  document.getElementById('res-q-score').textContent = qScore;
+  document.getElementById('res-c-score').textContent = cScore;
+  document.getElementById('res-d-score').textContent = dScore;
+
+  // 完成イラスト
+  document.getElementById('final-robot-illustration').textContent = `${selectedParts.body.icon}${selectedParts.arm.icon}`;
+  document.getElementById('final-robot-name').textContent = `「${selectedParts.body.name} × ${selectedParts.ai.name}」`;
+
   const isDaysOk = gameState.days <= currentClient.days;
   const isQualityOk = gameState.quality >= currentClient.quality;
   const isProfitOk = profit >= 0;
-
-  // 完成イラスト・名称バッジの生成
-  document.getElementById('final-robot-illustration').textContent = `${selectedParts.body.icon}${selectedParts.arm.icon}`;
-  document.getElementById('final-robot-name').textContent = `「${selectedParts.body.name} × ${selectedParts.ai.name}」`;
 
   document.getElementById('res-satisfaction').textContent = `${Math.max(0, finalSat)}%`;
   document.getElementById('res-profit').textContent = `${profit}万円`;
@@ -267,13 +339,21 @@ function showScreen(screenId) {
   }
 }
 
+// 完全に選択と合計数値をゼロリセットする関数
 function resetSelectedParts() {
   selectedParts = { body: null, ai: null, arm: null, staff: null };
   gameState.cost = 0;
   gameState.days = 0;
   gameState.quality = 0;
+
+  // UI上の表示リセット
+  document.getElementById('total-cost').textContent = "0万円";
+  document.getElementById('total-days').textContent = "0日";
+  document.getElementById('total-quality').textContent = "0点";
+  document.getElementById('btn-to-phase2').disabled = true;
+
+  // ボタンの選択状態リセット
   document.querySelectorAll('.opt-btn').forEach(btn => btn.classList.remove('selected'));
-  updateSummary(); // 画面の合計（費用・日数・品質）を0にクリアし、ボタンをdisabledに設定
 }
 
 function resetGame() {

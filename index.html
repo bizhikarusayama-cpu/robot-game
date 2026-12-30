@@ -34,11 +34,9 @@
           <p style="font-size: 0.85rem; color: #475569; margin-bottom: 10px;">
             スマホのカメラで下のQRコードを読み取ると、いつでもどこでもゲームが遊べます！
           </p>
-          <!-- QRコード自動生成APIを直接指定 -->
-          <img src="[suspicious link removed]" alt="スマホ用QRコード" style="width: 140px; height: 140px; border-radius: 8px; border: 2px solid #cbd5e1; background: white; padding: 5px;">
-          <p style="font-size: 0.75rem; color: #64748b; margin-top: 8px;">
-            [suspicious link removed]
-          </p>
+          <!-- 自動読み込み用imgタグ -->
+          <img id="qr-code-img" alt="スマホ用QRコード" style="width: 140px; height: 140px; border-radius: 8px; border: 2px solid #cbd5e1; background: white; padding: 5px;">
+          <p id="qr-code-url-text" style="font-size: 0.75rem; color: #64748b; margin-top: 8px;"></p>
         </div>
       </div>
     </div>
@@ -234,7 +232,3 @@
         <button class="btn btn-primary" onclick="resetGame()">次のお客さんの頼みごとを受ける！</button>
       </div>
     </div>
-  </div>
-  <script src="script.js"></script>
-</body>
-</html>

@@ -10,31 +10,31 @@
   <div class="game-container">
     <header>
       <h1>🤖 めざせ！ロボット開発の達人</h1>
-      <p class="subtitle">要件定義・設計・開発・テストをマスターしよう！</p>
+      <p class="subtitle">ロボット作りを通してSE（エンジニア）の仕事を体験しよう！</p>
     </header>
 
     <!-- 1. タイトル画面 -->
     <div id="screen-title" class="screen active">
       <div class="card">
         <h2>ゲームの流れ</h2>
-        <p>あなたはシステムエンジニア（SE）のリーダー！<br>4つの工程を進めてお客さんのロボットを完成させよう。</p>
+        <p>あなたはロボットを作るチームのリーダー（SE）です！<br>4つのステップを進めてお客さんのロボットを完成させよう。</p>
         <ul style="text-align: left; margin: 15px 25px; line-height: 1.6;">
-          <li><strong>①お客さん選択：</strong>5名のお客さんから挑戦したい依頼を選ぼう！</li>
-          <li><strong>②要件定義：</strong>質問でお客さんを笑顔にして満足度UP！パーツとスタッフを決定。</li>
-          <li><strong>③設計・開発：</strong>トラブルを乗り越えてロボットを組み立てよう！</li>
-          <li><strong>④テスト＆ランキング：</strong>最終QCDスコアでTop10ランクインを目指そう！</li>
+          <li><strong>①お客さん選び：</strong>5人のお客さんからチャレンジしたい頼みごとを選ぼう！</li>
+          <li><strong>②作り方をきめる（要件定義）：</strong>質問でお客さんを笑顔にして満足度アップ！パーツとスタッフを選ぼう。</li>
+          <li><strong>③組み立て（設計・開発）：</strong>トラブルを乗り越えてロボットを組み立てよう！</li>
+          <li><strong>④たしかめ＆ランキング（テスト）：</strong>出来ばえ（QCDスコア）でトップ10を目指そう！</li>
         </ul>
-        <button class="btn btn-primary" onclick="showScreen('screen-client-select')">受託開発をスタート！</button>
+        <button class="btn btn-primary" onclick="showScreen('screen-client-select')">ロボット作りをスタート！</button>
       </div>
     </div>
 
-    <!-- 2. お客さん選択画面（追加） -->
+    <!-- 2. お客さん選択画面 -->
     <div id="screen-client-select" class="screen">
       <div class="card">
-        <h2>👥 どのお客さんの依頼を受ける？</h2>
-        <p style="font-size:0.85rem; color:#666; margin-bottom:15px;">お客さんによって「予算」「納期」「求める品質」が異なります。</p>
+        <h2>👥 どのお客さんの頼みごとを受ける？</h2>
+        <p style="font-size:0.85rem; color:#666; margin-bottom:15px;">お客さんによって「使えるお金」「完成させる日」「求める出来ばえ」がちがうよ。</p>
         <div id="client-list-container">
-          <!-- JSで5名のお客さんカードを動的生成 -->
+          <!-- JSでカードが生成されます -->
         </div>
       </div>
     </div>
@@ -53,18 +53,18 @@
         
         <div class="interview-box">
           <button id="btn-ask" class="btn btn-secondary" onclick="askClient()">💬 お客さんに質問する (<span id="ask-count-text">あと2回</span>)</button>
-          <p id="hint-text" class="hint-output">質問すると、隠された好みや性格のヒントが聞けて満足度がアップします！</p>
+          <p id="hint-text" class="hint-output">質問すると、隠された好みや性格のヒントが聞けて、満足度がアップします！</p>
         </div>
 
         <div class="status-grid">
-          <div class="status-box"><span>使える予算</span><strong id="target-budget">100万円</strong></div>
-          <div class="status-box"><span>目標の納期</span><strong id="target-days">30日以内</strong></div>
-          <div class="status-box"><span>目標の品質</span><strong id="target-quality">70点以上</strong></div>
+          <div class="status-box"><span>使えるお金（予算）</span><strong id="target-budget">100万円</strong></div>
+          <div class="status-box"><span>完成の日（納期）</span><strong id="target-days">30日以内</strong></div>
+          <div class="status-box"><span>求める出来ばえ（品質）</span><strong id="target-quality">70点以上</strong></div>
         </div>
       </div>
 
       <div class="parts-section">
-        <h3>🛠️ 【要件定義】パーツとスタッフの決定</h3>
+        <h3>🛠️ 【ステップ1：要件定義】パーツと作る人を選ぶ</h3>
 
         <div class="part-group">
           <h4>1. ボディ（体） 📦</h4>
@@ -92,7 +92,7 @@
         </div>
 
         <div class="part-group">
-          <h4>4. 開発スタッフ 👨‍💻</h4>
+          <h4>4. 作るスタッフ（開発者） 👨‍💻</h4>
           <div class="options">
             <button class="opt-btn" onclick="selectPart('staff', 0)"><strong>🐣 ひよこエンジニア</strong><br>💰10万円 / ⏱️+3日 / ⭐0点</button>
             <button class="opt-btn" onclick="selectPart('staff', 1)"><strong>👔 ベテランエンジニア</strong><br>💰25万円 / ⏱️+0日 / ⭐10点</button>
@@ -104,26 +104,26 @@
       <div class="card current-summary">
         <h3>📊 計画の合計</h3>
         <p>費用: <strong id="total-cost">0万円</strong> | 日数: <strong id="total-days">0日</strong> | 品質: <strong id="total-quality">0点</strong></p>
-        <button id="btn-to-phase2" class="btn btn-success" onclick="startPhase1To2Transition()" disabled>要件定義を完了して【設計工程】へ！</button>
+        <button id="btn-to-phase2" class="btn btn-success" onclick="startPhase1To2Transition()" disabled>計画完了！【設計ステップ】へ進む</button>
       </div>
     </div>
 
     <!-- 4. トランジション画面 -->
     <div id="screen-transition-1-2" class="screen">
       <div class="card">
-        <h2>📑 要件定義書・基本設計書を作成中...</h2>
+        <h2>📑 設計図（つくり方の計画書）を作成中...</h2>
         <div class="progress-bar-bg">
           <div id="transition-bar" class="progress-bar-fill"></div>
         </div>
-        <p>お客さんの要望をまとめ、設計図を作成しています。</p>
+        <p>お客さんの要望をまとめて、ロボットの設計図を描いています。</p>
       </div>
     </div>
 
     <!-- 5. 工程2：設計画面 -->
     <div id="screen-phase2" class="screen">
       <div class="card">
-        <h2>📐 【工程2：設計】基本設計とトラブル対応</h2>
-        <p>システム構成図と設計書を作成しています...</p>
+        <h2>📐 【ステップ2：設計】トラブル対応</h2>
+        <p>ロボットの設計図をチェックしています...</p>
         
         <div id="design-event-box" class="event-card red-border">
           <h3 id="design-event-title">🚨 イベントタイトル</h3>
@@ -131,14 +131,14 @@
           <div id="design-choices" class="choice-group"></div>
         </div>
 
-        <button id="btn-to-phase3" class="btn btn-success" onclick="goToPhase3()" style="display:none; margin-top:15px;">設計完了！【開発工程】に進む</button>
+        <button id="btn-to-phase3" class="btn btn-success" onclick="goToPhase3()" style="display:none; margin-top:15px;">設計完了！【開発ステップ】に進む</button>
       </div>
     </div>
 
     <!-- 6. 工程3：開発画面 -->
     <div id="screen-phase3" class="screen">
       <div class="card">
-        <h2>⚙️ 【工程3：開発】プログラミング＆組み立て</h2>
+        <h2>⚙️ 【ステップ3：開発】プログラミング＆組み立て</h2>
         <div class="robot-preview-box">
           <span id="dev-robot-icon" class="robot-big-icon">🤖</span>
           <p id="dev-robot-parts-text">組み立て中...</p>
@@ -146,32 +146,32 @@
         <div class="progress-bar-bg">
           <div id="progress-bar" class="progress-bar-fill"></div>
         </div>
-        <p id="dev-status-text">ロボットを開発中...（<span id="current-day">0</span>日目）</p>
+        <p id="dev-status-text">ロボットを制作中...（<span id="current-day">0</span>日目）</p>
       </div>
     </div>
 
     <!-- 7. 工程4：テスト画面 -->
     <div id="screen-phase4" class="screen">
       <div class="card">
-        <h2>🧪 【工程4：テスト】動作検証と最終交渉</h2>
-        <p>完成したロボットの動作テストを実施中...</p>
+        <h2>🧪 【ステップ4：テスト】動きのチェックと話し合い</h2>
+        <p>完成したロボットが正しく動くか試しています...</p>
         <div id="test-event-box" class="event-card yellow-border">
           <h3 id="test-event-title">🚨 お客さんからの急な追加要望！</h3>
           <p id="test-event-desc">テストを見たお客さんが『やっぱり音声認識機能も追加して！』と言ってきました。</p>
           <div class="choice-group">
-            <button class="btn btn-choice" onclick="handleTestChoice('A')">【A】無料で追加を引き受ける（満足度大大アップ！でも納期+4日・コスト+10万）</button>
-            <button class="btn btn-choice" onclick="handleTestChoice('B')">【B】有料・納期延長で交渉する（交渉成功なら満足度維持＆追加予算GET）</button>
-            <button class="btn btn-choice" onclick="handleTestChoice('C')">【C】仕様書通りだと断る（満足度ダウン、でも計画死守）</button>
+            <button class="btn btn-choice" onclick="handleTestChoice('A')">【A】無料で追加を引き受ける（満足度アップ！でも日数+4日・お金+10万）</button>
+            <button class="btn btn-choice" onclick="handleTestChoice('B')">【B】追加のお金と日数をもらう交渉をする（成功すればハッピー！）</button>
+            <button class="btn btn-choice" onclick="handleTestChoice('C')">【C】約束通りだと断る（満足度は下がるが計画を守る）</button>
           </div>
         </div>
-        <button id="btn-to-result" class="btn btn-success" onclick="goToResult()" style="display:none;">テスト完了！【納品・結果発表】へ</button>
+        <button id="btn-to-result" class="btn btn-success" onclick="goToResult()" style="display:none;">テスト完了！【渡す（納品）・結果発表】へ</button>
       </div>
     </div>
 
     <!-- 8. 結果＆ランキング画面 -->
     <div id="screen-result" class="screen">
       <div class="card">
-        <h2>🎉 ロボット納品完了！</h2>
+        <h2>🎉 ロボットのお渡し完了！</h2>
         <div class="robot-result-badge">
           <div id="final-robot-illustration" class="robot-illustration">🤖</div>
           <p id="final-robot-name" style="font-weight:bold; margin-top:5px;">カスタムロボット</p>
@@ -180,15 +180,15 @@
         <div class="qcd-score-box">
           <h3>🏆 QCD総合得点: <span id="res-qcd-total">0</span>点 / 100点</h3>
           <div class="qcd-breakdown">
-            <span>品質(Q): <strong id="res-q-score">0</strong>pt</span>
-            <span>コスト(C): <strong id="res-c-score">0</strong>pt</span>
-            <span>納期(D): <strong id="res-d-score">0</strong>pt</span>
+            <span>出来ばえ(Q): <strong id="res-q-score">0</strong>pt</span>
+            <span>残ったお金(C): <strong id="res-c-score">0</strong>pt</span>
+            <span>約束の日数(D): <strong id="res-d-score">0</strong>pt</span>
           </div>
         </div>
 
         <!-- イニシャル名前登録フォーム -->
         <div id="ranking-form-box" class="ranking-form">
-          <h4>🏅 スコア登録（英字5文字）</h4>
+          <h4>🏅 ランキング登録（アルファベット5文字）</h4>
           <div class="name-input-group">
             <input type="text" id="player-name-input" maxlength="5" placeholder="TAROU" pattern="[A-Za-z]{1,5}">
             <button class="btn btn-primary" style="margin-top:0; width:auto;" onclick="submitScore()">登録</button>
@@ -203,7 +203,6 @@
               <tr><th>順位</th><th>名前</th><th>スコア</th></tr>
             </thead>
             <tbody id="ranking-table-body">
-              <!-- JSで生成 -->
             </tbody>
           </table>
         </div>
@@ -211,13 +210,13 @@
         <div class="result-details" style="margin-top:15px;">
           <p>お客さんの満足度: <strong id="res-satisfaction">100%</strong></p>
           <p>残ったお金（利益）: <strong id="res-profit">0万円</strong></p>
-          <p>合計開発日数: <strong id="res-days">0日</strong></p>
-          <p>最終ロボット品質: <strong id="res-quality">0点</strong></p>
+          <p>かかった日数: <strong id="res-days">0日</strong></p>
+          <p>ロボットの品質（強さ）: <strong id="res-quality">0点</strong></p>
           <hr style="margin: 15px 0;">
           <h3 id="res-rank">評価: Sランク</h3>
           <p id="res-comment">コメントが入ります。</p>
         </div>
-        <button class="btn btn-primary" onclick="resetGame()">次のお客さんの依頼を受ける！</button>
+        <button class="btn btn-primary" onclick="resetGame()">次のお客さんの頼みごとを受ける！</button>
       </div>
     </div>
   </div>

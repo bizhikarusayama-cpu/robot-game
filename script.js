@@ -1,7 +1,10 @@
+// 5名のお客さんデータ
 const clientTypes = [
   {
+    id: 0,
     name: "病院の院長さん",
     avatar: "👨‍⚕️",
+    tag: "⭐ 品質重視",
     dialogue: "「患者さんのために、とにかく安全で絶対に故障しないロボットがほしいんだ。」",
     pref: "quality",
     hints: [
@@ -11,8 +14,10 @@ const clientTypes = [
     budget: 130, days: 35, quality: 85
   },
   {
+    id: 1,
     name: "ファミレスの店長さん",
     avatar: "👨‍🍳",
+    tag: "⏱️ 納期重視",
     dialogue: "「新店舗のオープン日に間に合わせたい！配膳ロボットを急ぎで頼むよ！」",
     pref: "days",
     hints: [
@@ -22,8 +27,10 @@ const clientTypes = [
     budget: 95, days: 22, quality: 60
   },
   {
+    id: 2,
     name: "テーマパークの支配人さん",
     avatar: "🎩",
+    tag: "💰 コスト重視",
     dialogue: "「子供たちが喜ぶカッコいいマスコットロボットを作ってほしいんだ！」",
     pref: "cost",
     hints: [
@@ -31,6 +38,32 @@ const clientTypes = [
       "💡 ヒント：無駄なコストを抑えて安く作ってあげると、とても感謝される性格だ。"
     ],
     budget: 105, days: 28, quality: 70
+  },
+  {
+    id: 3,
+    name: "宇宙ベンチャー社長さん",
+    avatar: "🚀",
+    tag: "🔥 上級者向け",
+    dialogue: "「月面探査用ロボットの開発だ！過酷な環境に耐える最高スペックを頼む！」",
+    pref: "quality",
+    hints: [
+      "💡 ヒント：超高スペック要求！天才プログラマーと最高パーツの組み合わせが必要だ。",
+      "💡 ヒント：予算・納期・品質のすべてが高い次元で要求されるチャレンジ案件だ。"
+    ],
+    budget: 160, days: 30, quality: 95
+  },
+  {
+    id: 4,
+    name: "商店街の会長さん",
+    avatar: "🏪",
+    tag: "🔰 初心者向け",
+    dialogue: "「地域のみんなを笑顔にする挨拶ロボットを作ってくれないかね？」",
+    pref: "days",
+    hints: [
+      "💡 ヒント：予算は控えめだが、親しみやすいパーツとおしゃべりAIで満足してくれるよ！",
+      "💡 ヒント：納期に余裕があるから、初心者でも失敗しにくいおすすめの案件だ。"
+    ],
+    budget: 85, days: 40, quality: 50
   }
 ];
 
@@ -59,11 +92,40 @@ const partsData = {
 
 let currentClient = null;
 let selectedParts = { body: null, ai: null, arm: null, staff: null };
-let gameState = { satisfaction: 100, cost: 0, days: 0, quality: 0, questionCount: 0 };
+let gameState = { satisfaction: 100, cost: 0, days: 0, quality: 0, questionCount: 0, qcdTotal: 0 };
 let hintIndex = 0;
 
-function startGame() {
-  currentClient = clientTypes[Math.floor(Math.random() * clientTypes.length)];
+// 初期化・お客さん選択画面の生成
+window.onload = function() {
+  renderClientSelectCards();
+  renderRankingTable();
+};
+
+function renderClientSelectCards() {
+  const container = document.getElementById('client-list-container');
+  container.innerHTML = "";
+
+  clientTypes.forEach(client => {
+    const card = document.createElement('div');
+    card.className = "client-select-card";
+    card.innerHTML = `
+      <div class="client-info-left">
+        <span class="avatar-icon">${client.avatar}</span>
+        <div>
+          <span class="client-tag">${client.tag}</span>
+          <strong style="display:block; font-size:1rem; margin-top:2px;">${client.name}</strong>
+          <small style="color:#666;">💰${client.budget}万 / ⏱️${client.days}日 / ⭐${client.quality}点</small>
+        </div>
+      </div>
+      <button class="btn btn-primary" style="width:auto; padding:6px 12px; font-size:0.85rem;" onclick="selectClient(${client.id})">受託する</button>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function selectClient(id) {
+  currentClient = clientTypes.find(c => c.id === id);
+  
   document.getElementById('client-avatar').textContent = currentClient.avatar;
   document.getElementById('client-name').textContent = currentClient.name;
   document.getElementById('client-dialogue').textContent = currentClient.dialogue;
@@ -71,7 +133,6 @@ function startGame() {
   document.getElementById('target-days').textContent = `${currentClient.days}日以内`;
   document.getElementById('target-quality').textContent = `${currentClient.quality}点以上`;
   
-  // 初期リセット
   gameState.questionCount = 0;
   gameState.satisfaction = 100;
   document.getElementById('client-face').textContent = faces[0];
@@ -88,7 +149,7 @@ function askClient() {
   if (gameState.questionCount >= 2) return;
 
   gameState.questionCount++;
-  gameState.satisfaction += 5; // 丁寧なヒアリングで満足度+5%
+  gameState.satisfaction += 5;
   
   document.getElementById('client-face').textContent = faces[gameState.questionCount];
   const remain = 2 - gameState.questionCount;
@@ -137,7 +198,6 @@ function updateSummary() {
   document.getElementById('btn-to-phase2').disabled = !isReady;
 }
 
-// 要件定義から設計へのプログレスバー移行
 function startPhase1To2Transition() {
   showScreen('screen-transition-1-2');
   let p = 0;
@@ -157,7 +217,6 @@ function goToPhase2() {
   setupRandomDesignEvent();
 }
 
-// 設計工程でのランダムイベント生成（予算カット or 品質トラブル）
 function setupRandomDesignEvent() {
   const box = document.getElementById('design-event-box');
   const title = document.getElementById('design-event-title');
@@ -281,26 +340,19 @@ function goToResult() {
     finalSat += 15;
   }
 
-  // --- QCD得点算出 ---
-  // Quality(Q): 目標対比の達成度 (100点満点)
   let qScore = Math.min(100, Math.max(0, Math.round((gameState.quality / currentClient.quality) * 100)));
-  
-  // Cost(C): 利益額による評価 (利益20万で100点、赤字で減点)
   let cScore = Math.min(100, Math.max(0, 75 + Math.round(profit * 1.2)));
-
-  // Delivery(D): 納期遵守による評価 (目標日以内なら100点、遅れ1日につき-10点)
   let delay = Math.max(0, gameState.days - currentClient.days);
   let dScore = Math.min(100, Math.max(0, 100 - (delay * 10)));
 
-  // QCD総合平均点
   let qcdTotal = Math.round((qScore + cScore + dScore) / 3);
+  gameState.qcdTotal = qcdTotal;
 
   document.getElementById('res-qcd-total').textContent = qcdTotal;
   document.getElementById('res-q-score').textContent = qScore;
   document.getElementById('res-c-score').textContent = cScore;
   document.getElementById('res-d-score').textContent = dScore;
 
-  // 完成イラスト
   document.getElementById('final-robot-illustration').textContent = `${selectedParts.body.icon}${selectedParts.arm.icon}`;
   document.getElementById('final-robot-name').textContent = `「${selectedParts.body.name} × ${selectedParts.ai.name}」`;
 
@@ -329,6 +381,72 @@ function goToResult() {
 
   document.getElementById('res-rank').textContent = rank;
   document.getElementById('res-comment').textContent = comment;
+
+  // ランキングフォームの表示切り替え
+  document.getElementById('ranking-form-box').style.display = 'block';
+  renderRankingTable();
+}
+
+// ----------------------------------------------------
+// ランキング機能 (LocalStorageベース)
+// ----------------------------------------------------
+function getRankingData() {
+  const data = localStorage.getItem('robot_game_ranking_top10');
+  if (!data) {
+    return [
+      { name: "ACE01", score: 95 },
+      { name: "PRO02", score: 88 },
+      { name: "ROBOT", score: 82 },
+      { name: "HIYOK", score: 75 },
+      { name: "GUEST", score: 65 }
+    ];
+  }
+  return JSON.parse(data);
+}
+
+function submitScore() {
+  const input = document.getElementById('player-name-input');
+  let name = input.value.trim().toUpperCase();
+  
+  if (!name || name.length > 5) {
+    alert("アルファベット5文字以内で入力してください（例: TAROU）");
+    return;
+  }
+
+  let ranking = getRankingData();
+  ranking.push({ name: name, score: gameState.qcdTotal });
+  
+  // スコア順にソートし上位10名に絞り込み
+  ranking.sort((a, b) => b.score - a.score);
+  ranking = ranking.slice(0, 10);
+
+  localStorage.setItem('robot_game_ranking_top10', JSON.stringify(ranking));
+  
+  alert(`🏅 ${name} さんのスコア (${gameState.qcdTotal}点) を登録しました！`);
+  document.getElementById('ranking-form-box').style.display = 'none';
+  renderRankingTable();
+}
+
+function renderRankingTable() {
+  const ranking = getRankingData();
+  const tbody = document.getElementById('ranking-table-body');
+  if (!tbody) return;
+
+  tbody.innerHTML = "";
+  ranking.forEach((item, index) => {
+    const tr = document.createElement('tr');
+    let rankBadge = `${index + 1}位`;
+    if (index === 0) rankBadge = "🥇 1位";
+    else if (index === 1) rankBadge = "🥈 2位";
+    else if (index === 2) rankBadge = "🥉 3位";
+
+    tr.innerHTML = `
+      <td style="font-weight:bold;">${rankBadge}</td>
+      <td style="font-family:monospace; font-weight:bold; letter-spacing:1px;">${item.name}</td>
+      <td style="color:#1d4ed8; font-weight:bold;">${item.score}点</td>
+    `;
+    tbody.appendChild(tr);
+  });
 }
 
 function showScreen(screenId) {
@@ -339,20 +457,17 @@ function showScreen(screenId) {
   }
 }
 
-// 完全に選択と合計数値をゼロリセットする関数
 function resetSelectedParts() {
   selectedParts = { body: null, ai: null, arm: null, staff: null };
   gameState.cost = 0;
   gameState.days = 0;
   gameState.quality = 0;
 
-  // UI上の表示リセット
   document.getElementById('total-cost').textContent = "0万円";
   document.getElementById('total-days').textContent = "0日";
   document.getElementById('total-quality').textContent = "0点";
   document.getElementById('btn-to-phase2').disabled = true;
 
-  // ボタンの選択状態リセット
   document.querySelectorAll('.opt-btn').forEach(btn => btn.classList.remove('selected'));
 }
 
@@ -361,5 +476,5 @@ function resetGame() {
   document.getElementById('btn-to-phase3').style.display = 'none';
   document.getElementById('test-event-box').style.display = 'block';
   document.getElementById('btn-to-result').style.display = 'none';
-  startGame();
+  showScreen('screen-client-select');
 }

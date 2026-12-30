@@ -20,7 +20,7 @@
         <p>あなたはシステムエンジニア（SE）のリーダー！<br>4つの工程を進めてお客さんのロボットを完成させよう。</p>
         <ul style="text-align: left; margin: 15px 25px; line-height: 1.6;">
           <li><strong>①要件定義：</strong>質問でお客さんを笑顔にして満足度UP！パーツとスタッフを選ぼう。</li>
-          <li><strong>②設計：</strong>予算削減や遅延トラブルを上手にかわそう！</li>
+          <li><strong>②設計：</strong>予算カットや品質トラブルを上手にかわそう！</li>
           <li><strong>③開発：</strong>ロボットの組み立てとプログラミング！</li>
           <li><strong>④テスト：</strong>追加要望やスタッフの休職に交渉で立ち向かおう！</li>
         </ul>
@@ -93,7 +93,18 @@
       <div class="card current-summary">
         <h3>📊 計画の合計</h3>
         <p>費用: <strong id="total-cost">0万円</strong> | 日数: <strong id="total-days">0日</strong> | 品質: <strong id="total-quality">0点</strong></p>
-        <button id="btn-to-phase2" class="btn btn-success" onclick="goToPhase2()" disabled>要件定義を完了して【設計工程】へ！</button>
+        <button id="btn-to-phase2" class="btn btn-success" onclick="startPhase1To2Transition()" disabled>要件定義を完了して【設計工程】へ！</button>
+      </div>
+    </div>
+
+    <!-- 追加：要件定義から設計へのプログレスバー画面 -->
+    <div id="screen-transition-1-2" class="screen">
+      <div class="card">
+        <h2>📑 要件定義書・基本設計書を作成中...</h2>
+        <div class="progress-bar-bg">
+          <div id="transition-bar" class="progress-bar-fill"></div>
+        </div>
+        <p>お客さんの要望をまとめ、設計図を作成しています。</p>
       </div>
     </div>
 
@@ -102,15 +113,16 @@
       <div class="card">
         <h2>📐 【工程2：設計】基本設計とトラブル対応</h2>
         <p>システム構成図と設計書を作成しています...</p>
+        
         <div id="design-event-box" class="event-card red-border">
-          <h3 id="design-event-title">🚨 会社の予算削減命令！</h3>
-          <p id="design-event-desc">会社の経営の都合で、このプロジェクトの予算を15万円カットするように命令されました！どう対応する？</p>
-          <div class="choice-group">
-            <button class="btn btn-choice" onclick="handleDesignChoice('A')">【A】設計を見直して無駄な費用を削る（費用-15万円 / 開発期間+2日）</button>
-            <button class="btn btn-choice" onclick="handleDesignChoice('B')">【B】会社に交渉して予算を守る（成功率50%！失敗すると満足度低下）</button>
+          <h3 id="design-event-title">🚨 イベントタイトル</h3>
+          <p id="design-event-desc">イベント説明</p>
+          <div id="design-choices" class="choice-group">
+            <!-- 動的にボタンが挿入されます -->
           </div>
         </div>
-        <button id="btn-to-phase3" class="btn btn-success" onclick="goToPhase3()" style="display:none;">設計完了！【開発工程】に進む</button>
+
+        <button id="btn-to-phase3" class="btn btn-success" onclick="goToPhase3()" style="display:none; margin-top:15px;">設計完了！【開発工程】に進む</button>
       </div>
     </div>
 
@@ -155,6 +167,17 @@
           <div id="final-robot-illustration" class="robot-illustration">🤖</div>
           <p id="final-robot-name" style="font-weight:bold; margin-top:5px;">カスタムロボット</p>
         </div>
+
+        <!-- QCD総合得点表示エリア -->
+        <div class="qcd-score-box">
+          <h3>🏆 QCD総合得点: <span id="res-qcd-total">0</span>点 / 100点</h3>
+          <div class="qcd-breakdown">
+            <span>品質(Q): <strong id="res-q-score">0</strong>pt</span>
+            <span>コスト(C): <strong id="res-c-score">0</strong>pt</span>
+            <span>納期(D): <strong id="res-d-score">0</strong>pt</span>
+          </div>
+        </div>
+
         <div class="result-details">
           <p>お客さんの満足度: <strong id="res-satisfaction">100%</strong></p>
           <p>残ったお金（利益）: <strong id="res-profit">0万円</strong></p>

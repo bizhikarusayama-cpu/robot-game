@@ -23,7 +23,7 @@ header h1 { font-size: 1.6rem; color: #1e3a8a; }
 .btn-secondary:disabled { background: #9ca3af; cursor: not-allowed; }
 .btn-success { background: #059669; color: white; }
 .btn-success:disabled { background: #9ca3af; cursor: not-allowed; }
-.btn-choice { background: #fff; color: #1f2937; text-align: left; border: 2px solid #d1d5db; margin-bottom: 8px; font-size: 0.88rem; }
+.btn-choice { background: #fff; color: #1f2937; text-align: left; border: 2px solid #d1d5db; margin-bottom: 8px; font-size: 0.88rem; width: 100%; padding: 10px; border-radius: 8px; cursor: pointer; }
 .btn-choice:hover { border-color: #2563eb; background: #f0f9ff; }
 
 .status-grid { display: flex; justify-content: space-between; margin-top: 10px; gap: 8px; }
@@ -38,6 +38,11 @@ header h1 { font-size: 1.6rem; color: #1e3a8a; }
 
 .robot-preview-box, .robot-result-badge { text-align: center; padding: 15px; background: #f3f4f6; border-radius: 10px; margin-bottom: 15px; }
 .robot-big-icon, .robot-illustration { font-size: 3.5rem; display: inline-block; }
+
+/* QCD スコア表示 */
+.qcd-score-box { background: #e0f2fe; border: 2px solid #0284c7; padding: 12px; border-radius: 10px; text-align: center; margin-bottom: 15px; }
+.qcd-score-box h3 { color: #0369a1; font-size: 1.2rem; margin-bottom: 6px; }
+.qcd-breakdown { display: flex; justify-content: space-around; font-size: 0.9rem; color: #0c4a6e; font-weight: bold; }
 
 .event-card { background: #fff5f5; padding: 15px; border-radius: 8px; margin-top: 15px; }
 .red-border { border: 2px solid #ef4444; }

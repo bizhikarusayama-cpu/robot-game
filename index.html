@@ -19,16 +19,27 @@
         <h2>ゲームの流れ</h2>
         <p>あなたはシステムエンジニア（SE）のリーダー！<br>4つの工程を進めてお客さんのロボットを完成させよう。</p>
         <ul style="text-align: left; margin: 15px 25px; line-height: 1.6;">
-          <li><strong>①要件定義：</strong>質問でお客さんを笑顔にして満足度UP！パーツとスタッフを選ぼう。</li>
-          <li><strong>②設計：</strong>予算カットや品質トラブルを上手にかわそう！</li>
-          <li><strong>③開発：</strong>ロボットの組み立てとプログラミング！</li>
-          <li><strong>④テスト：</strong>追加要望やスタッフの休職に交渉で立ち向かおう！</li>
+          <li><strong>①お客さん選択：</strong>5名のお客さんから挑戦したい依頼を選ぼう！</li>
+          <li><strong>②要件定義：</strong>質問でお客さんを笑顔にして満足度UP！パーツとスタッフを決定。</li>
+          <li><strong>③設計・開発：</strong>トラブルを乗り越えてロボットを組み立てよう！</li>
+          <li><strong>④テスト＆ランキング：</strong>最終QCDスコアでTop10ランクインを目指そう！</li>
         </ul>
-        <button class="btn btn-primary" onclick="startGame()">受託開発をスタート！</button>
+        <button class="btn btn-primary" onclick="showScreen('screen-client-select')">受託開発をスタート！</button>
       </div>
     </div>
 
-    <!-- 2. 工程1：要件定義画面 -->
+    <!-- 2. お客さん選択画面（追加） -->
+    <div id="screen-client-select" class="screen">
+      <div class="card">
+        <h2>👥 どのお客さんの依頼を受ける？</h2>
+        <p style="font-size:0.85rem; color:#666; margin-bottom:15px;">お客さんによって「予算」「納期」「求める品質」が異なります。</p>
+        <div id="client-list-container">
+          <!-- JSで5名のお客さんカードを動的生成 -->
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. 工程1：要件定義画面 -->
     <div id="screen-phase1" class="screen">
       <div class="card order-card">
         <div class="client-header">
@@ -97,7 +108,7 @@
       </div>
     </div>
 
-    <!-- 追加：要件定義から設計へのプログレスバー画面 -->
+    <!-- 4. トランジション画面 -->
     <div id="screen-transition-1-2" class="screen">
       <div class="card">
         <h2>📑 要件定義書・基本設計書を作成中...</h2>
@@ -108,7 +119,7 @@
       </div>
     </div>
 
-    <!-- 3. 工程2：設計画面 -->
+    <!-- 5. 工程2：設計画面 -->
     <div id="screen-phase2" class="screen">
       <div class="card">
         <h2>📐 【工程2：設計】基本設計とトラブル対応</h2>
@@ -117,16 +128,14 @@
         <div id="design-event-box" class="event-card red-border">
           <h3 id="design-event-title">🚨 イベントタイトル</h3>
           <p id="design-event-desc">イベント説明</p>
-          <div id="design-choices" class="choice-group">
-            <!-- 動的にボタンが挿入されます -->
-          </div>
+          <div id="design-choices" class="choice-group"></div>
         </div>
 
         <button id="btn-to-phase3" class="btn btn-success" onclick="goToPhase3()" style="display:none; margin-top:15px;">設計完了！【開発工程】に進む</button>
       </div>
     </div>
 
-    <!-- 4. 工程3：開発画面 -->
+    <!-- 6. 工程3：開発画面 -->
     <div id="screen-phase3" class="screen">
       <div class="card">
         <h2>⚙️ 【工程3：開発】プログラミング＆組み立て</h2>
@@ -141,7 +150,7 @@
       </div>
     </div>
 
-    <!-- 5. 工程4：テスト画面 -->
+    <!-- 7. 工程4：テスト画面 -->
     <div id="screen-phase4" class="screen">
       <div class="card">
         <h2>🧪 【工程4：テスト】動作検証と最終交渉</h2>
@@ -159,7 +168,7 @@
       </div>
     </div>
 
-    <!-- 6. 結果画面 -->
+    <!-- 8. 結果＆ランキング画面 -->
     <div id="screen-result" class="screen">
       <div class="card">
         <h2>🎉 ロボット納品完了！</h2>
@@ -168,7 +177,6 @@
           <p id="final-robot-name" style="font-weight:bold; margin-top:5px;">カスタムロボット</p>
         </div>
 
-        <!-- QCD総合得点表示エリア -->
         <div class="qcd-score-box">
           <h3>🏆 QCD総合得点: <span id="res-qcd-total">0</span>点 / 100点</h3>
           <div class="qcd-breakdown">
@@ -178,7 +186,29 @@
           </div>
         </div>
 
-        <div class="result-details">
+        <!-- イニシャル名前登録フォーム -->
+        <div id="ranking-form-box" class="ranking-form">
+          <h4>🏅 スコア登録（英字5文字）</h4>
+          <div class="name-input-group">
+            <input type="text" id="player-name-input" maxlength="5" placeholder="TAROU" pattern="[A-Za-z]{1,5}">
+            <button class="btn btn-primary" style="margin-top:0; width:auto;" onclick="submitScore()">登録</button>
+          </div>
+        </div>
+
+        <!-- ランキング表示テーブル -->
+        <div class="ranking-board">
+          <h4>📊 TOP 10 ランキング</h4>
+          <table class="ranking-table">
+            <thead>
+              <tr><th>順位</th><th>名前</th><th>スコア</th></tr>
+            </thead>
+            <tbody id="ranking-table-body">
+              <!-- JSで生成 -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="result-details" style="margin-top:15px;">
           <p>お客さんの満足度: <strong id="res-satisfaction">100%</strong></p>
           <p>残ったお金（利益）: <strong id="res-profit">0万円</strong></p>
           <p>合計開発日数: <strong id="res-days">0日</strong></p>

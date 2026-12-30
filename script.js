@@ -1,15 +1,26 @@
-// 5名のお客さんデータ
+/**
+ * 🤖 めざせ！ロボット開発の達人 - メインプログラム
+ * 
+ * 【SE（システムエンジニア）の仕事とは？】
+ * お客さんの「こんなロボットがほしい！」という願いを聞いて、
+ * お金（予算）や完成させる日（納期）を守りながら、
+ * チームで協力してロボットを作るリーダーの仕事です。
+ */
+
+// ----------------------------------------------------
+// お客さんデータ（5人のお客さん）
+// ----------------------------------------------------
 const clientTypes = [
   {
     id: 0,
     name: "病院の院長さん",
     avatar: "👨‍⚕️",
-    tag: "⭐ 品質重視",
+    tag: "⭐ 品質（出来ばえ）重視",
     dialogue: "「患者さんのために、とにかく安全で絶対に故障しないロボットがほしいんだ。」",
-    pref: "quality",
+    pref: "quality", // 品質重視
     hints: [
-      "💡 ヒント：失敗が許されない場所で使うから『品質の高さ』を一番評価してくれるよ！",
-      "💡 ヒント：予算や日数がある程度かかっても、高性能なAIや頑丈な作りを喜ぶ性格だ。"
+      "💡 ヒント：失敗が許されない場所で使うから『出来ばえ（品質）の高さ』を一番よろこぶよ！",
+      "💡 ヒント：お金や日数がかかっても、高性能なAIや丈夫な体を選ぶと大満足するよ。"
     ],
     budget: 130, days: 35, quality: 85
   },
@@ -17,12 +28,12 @@ const clientTypes = [
     id: 1,
     name: "ファミレスの店長さん",
     avatar: "👨‍🍳",
-    tag: "⏱️ 納期重視",
+    tag: "⏱️ 納期（日数）重視",
     dialogue: "「新店舗のオープン日に間に合わせたい！配膳ロボットを急ぎで頼むよ！」",
-    pref: "days",
+    pref: "days", // 納期重視
     hints: [
-      "💡 ヒント：オープン日が決まっているから『約束の納期』を守ることが何より大事！",
-      "💡 ヒント：機能がシンプルでも、とにかく早く納品されると大満足する性格だ。"
+      "💡 ヒント：オープン日が決まっているから『約束の日数（納期）』を守ることが何より大事！",
+      "💡 ヒント：機能がシンプルでも、とにかく早く届けると大満足するよ。"
     ],
     budget: 95, days: 22, quality: 60
   },
@@ -30,12 +41,12 @@ const clientTypes = [
     id: 2,
     name: "テーマパークの支配人さん",
     avatar: "🎩",
-    tag: "💰 コスト重視",
+    tag: "💰 コスト（お金）重視",
     dialogue: "「子供たちが喜ぶカッコいいマスコットロボットを作ってほしいんだ！」",
-    pref: "cost",
+    pref: "cost", // コスト・安さ重視
     hints: [
-      "💡 ヒント：見た目が華やかなパーツが好き！でも『予算の安さ・利益』をかなり気にするよ。",
-      "💡 ヒント：無駄なコストを抑えて安く作ってあげると、とても感謝される性格だ。"
+      "💡 ヒント：見た目が華やかなパーツが好き！でも『予算の安さ・残るお金』を気にするよ。",
+      "💡 ヒント：無駄なお金をかけずに安く作ってあげると、とても感謝されるよ。"
     ],
     budget: 105, days: 28, quality: 70
   },
@@ -43,12 +54,12 @@ const clientTypes = [
     id: 3,
     name: "宇宙ベンチャー社長さん",
     avatar: "🚀",
-    tag: "🔥 上級者向け",
+    tag: "🔥 上級者向け（高い挑戦）",
     dialogue: "「月面探査用ロボットの開発だ！過酷な環境に耐える最高スペックを頼む！」",
     pref: "quality",
     hints: [
-      "💡 ヒント：超高スペック要求！天才プログラマーと最高パーツの組み合わせが必要だ。",
-      "💡 ヒント：予算・納期・品質のすべてが高い次元で要求されるチャレンジ案件だ。"
+      "💡 ヒント：超高いレベル！天才プログラマーと最高パーツの組み合わせが必要だ。",
+      "💡 ヒント：お金・日数・出来ばえのすべてが高いレベルで必要な難しいチャレンジだよ。"
     ],
     budget: 160, days: 30, quality: 95
   },
@@ -56,19 +67,22 @@ const clientTypes = [
     id: 4,
     name: "商店街の会長さん",
     avatar: "🏪",
-    tag: "🔰 初心者向け",
+    tag: "🔰 初心者向け（安心）",
     dialogue: "「地域のみんなを笑顔にする挨拶ロボットを作ってくれないかね？」",
     pref: "days",
     hints: [
-      "💡 ヒント：予算は控えめだが、親しみやすいパーツとおしゃべりAIで満足してくれるよ！",
-      "💡 ヒント：納期に余裕があるから、初心者でも失敗しにくいおすすめの案件だ。"
+      "💡 ヒント：お金は控えめだけど、親しみやすいパーツとおしゃべりAIで喜んでくれるよ！",
+      "💡 ヒント：日数はたっぷりあるから、はじめて遊ぶときにおすすめだよ。"
     ],
     budget: 85, days: 40, quality: 50
   }
 ];
 
-const faces = ["😐", "🙂", "😄"];
+const faces = ["😐", "🙂", "😄"]; // 質問すると顔が笑う（0:ふつう -> 1:にっこり -> 2:大笑顔）
 
+// ----------------------------------------------------
+// ロボットのパーツとスタッフ（作る人）データ
+// ----------------------------------------------------
 const partsData = {
   body: [
     { name: "ノーマルボディ", cost: 20, days: 5, quality: 20, icon: "🚙" },
@@ -95,12 +109,13 @@ let selectedParts = { body: null, ai: null, arm: null, staff: null };
 let gameState = { satisfaction: 100, cost: 0, days: 0, quality: 0, questionCount: 0, qcdTotal: 0 };
 let hintIndex = 0;
 
-// 初期化・お客さん選択画面の生成
+// 画面が開かれたときに最初に動く処理
 window.onload = function() {
   renderClientSelectCards();
   renderRankingTable();
 };
 
+// お客さん選択カードを表示する
 function renderClientSelectCards() {
   const container = document.getElementById('client-list-container');
   container.innerHTML = "";
@@ -117,12 +132,16 @@ function renderClientSelectCards() {
           <small style="color:#666;">💰${client.budget}万 / ⏱️${client.days}日 / ⭐${client.quality}点</small>
         </div>
       </div>
-      <button class="btn btn-primary" style="width:auto; padding:6px 12px; font-size:0.85rem;" onclick="selectClient(${client.id})">受託する</button>
+      <button class="btn btn-primary" style="width:auto; padding:6px 12px; font-size:0.85rem;" onclick="selectClient(${client.id})">この依頼を受ける</button>
     `;
     container.appendChild(card);
   });
 }
 
+/**
+ * 【ステップ1：要件定義（ようけんていぎ）】
+ * お客さんを選んで、どんなロボットを作るか話し合いを始めます。
+ */
 function selectClient(id) {
   currentClient = clientTypes.find(c => c.id === id);
   
@@ -141,15 +160,16 @@ function selectClient(id) {
   document.getElementById('hint-text').textContent = "質問すると、隠された好みや性格のヒントが聞けて満足度がアップします！";
   hintIndex = 0;
 
-  resetSelectedParts();
+  resetSelectedParts(); // 計画をリセット（0にする）
   showScreen('screen-phase1');
 }
 
+// ヒアリング（質問）をしてお客さんの本音を聞き出す
 function askClient() {
   if (gameState.questionCount >= 2) return;
 
   gameState.questionCount++;
-  gameState.satisfaction += 5;
+  gameState.satisfaction += 5; // 丁寧なヒアリングでお客さんの満足度+5%
   
   document.getElementById('client-face').textContent = faces[gameState.questionCount];
   const remain = 2 - gameState.questionCount;
@@ -163,6 +183,7 @@ function askClient() {
   hintIndex++;
 }
 
+// パーツやスタッフを選択する
 function selectPart(type, index) {
   selectedParts[type] = partsData[type][index];
   
@@ -178,6 +199,7 @@ function selectPart(type, index) {
   updateSummary();
 }
 
+// 現在選んでいるパーツの合計（費用・日数・品質）を計算する
 function updateSummary() {
   let cost = 0, days = 0, quality = 0;
   if (selectedParts.body) { cost += selectedParts.body.cost; days += selectedParts.body.days; quality += selectedParts.body.quality; }
@@ -194,10 +216,15 @@ function updateSummary() {
   document.getElementById('total-days').textContent = `${days}日`;
   document.getElementById('total-quality').textContent = `${quality}点`;
 
+  // 4つのパーツ・スタッフがすべて選ばれたら「つぎへ」ボタンを押せるようにする
   const isReady = selectedParts.body && selectedParts.ai && selectedParts.arm && selectedParts.staff;
   document.getElementById('btn-to-phase2').disabled = !isReady;
 }
 
+/**
+ * 【要件定義 〜 設計への進捗バー】
+ * 話し合った内容をもとに「設計図（つくり方の計画書）」を描きます。
+ */
 function startPhase1To2Transition() {
   showScreen('screen-transition-1-2');
   let p = 0;
@@ -212,6 +239,10 @@ function startPhase1To2Transition() {
   }, 100);
 }
 
+/**
+ * 【ステップ2：基本設計（きほんせっけい）】
+ * 設計図のチェック中に起きたトラブルを解決します。
+ */
 function goToPhase2() {
   showScreen('screen-phase2');
   setupRandomDesignEvent();
@@ -227,19 +258,19 @@ function setupRandomDesignEvent() {
   const isBudgetCut = Math.random() < 0.5;
 
   if (isBudgetCut) {
-    title.textContent = "🚨 会社の予算削減命令！";
-    desc.textContent = "会社の都合により、プロジェクト予算を15万円カットするよう命令されました！";
+    title.textContent = "🚨 会社の予算カット（お金の削減）命令！";
+    desc.textContent = "会社の都合により、プロジェクトで使えるお金を15万円減らすように命令されました！";
     choices.innerHTML = `
-      <button class="btn btn-choice" onclick="handleDesignChoice('budget_A')">【A】設計を見直してコスト削減（費用-15万円 / 納期+2日）</button>
-      <button class="btn btn-choice" onclick="handleDesignChoice('budget_B')">【B】会社に直談判して予算を守る（成功率50%！失敗すると納期遅延）</button>
+      <button class="btn btn-choice" onclick="handleDesignChoice('budget_A')">【A】設計を見直して安くする（費用-15万円 / 日数+2日）</button>
+      <button class="btn btn-choice" onclick="handleDesignChoice('budget_B')">【B】会社と交渉してお金を守る（成功率50%！失敗すると遅れが発生）</button>
     `;
   } else {
-    title.textContent = "🚨 設計段階で品質トラブル発覚！";
-    desc.textContent = "選んだパーツ同士の相性に問題が見つかり、このままだとエラーが起きる可能性があります！";
+    title.textContent = "🚨 設計段階でパーツの相性トラブル発生！";
+    desc.textContent = "選んだパーツ同士の組み合わせに問題が見つかり、このままだと壊れる危険があります！";
     choices.innerHTML = `
-      <button class="btn btn-choice" onclick="handleDesignChoice('quality_A')">【A】納期を伸ばしてじっくり修正する（納期+4日 / 品質+10点）</button>
-      <button class="btn btn-choice" onclick="handleDesignChoice('quality_B')">【B】このまま進めてスケジュール優先（品質-15点）</button>
-      <button class="btn btn-choice" onclick="handleDesignChoice('quality_C')">【C】追加コストで外部エキスパートに頼む（費用+15万円）</button>
+      <button class="btn btn-choice" onclick="handleDesignChoice('quality_A')">【A】日数を伸ばしてじっくり直す（日数+4日 / 品質+10点）</button>
+      <button class="btn btn-choice" onclick="handleDesignChoice('quality_B')">【B】このまま進めてスピード優先（品質-15点）</button>
+      <button class="btn btn-choice" onclick="handleDesignChoice('quality_C')">【C】追加のお金で専門家に頼む（費用+15万円）</button>
     `;
   }
 }
@@ -255,26 +286,30 @@ function handleDesignChoice(type) {
     if (Math.random() < 0.5) {
       alert("🎉 会社との交渉に成功！予算を削られずに済みました！");
     } else {
-      alert("😭 交渉失敗... 会社から怒られて開発が遅れました。（納期+3日 / 満足度-10%）");
+      alert("😭 交渉失敗... 会社から怒られて開発が遅れました。（日数+3日 / 満足度-10%）");
       gameState.days += 3;
       gameState.satisfaction -= 10;
     }
   } else if (type === 'quality_A') {
     gameState.days += 4;
     gameState.quality += 10;
-    alert("🔧 丁寧に修正を行ったため、品質が10点上がりました！（納期+4日）");
+    alert("🔧 丁寧に修正を行ったため、品質（出来ばえ）が10点上がりました！（日数+4日）");
   } else if (type === 'quality_B') {
     gameState.quality -= 15;
     alert("⚡ スケジュールを優先してそのまま進めました。（品質-15点）");
   } else if (type === 'quality_C') {
     gameState.cost += 15;
-    alert("💰 専門家のサポートを受け、品質を保ったまま設計完了！（費用+15万円）");
+    alert("💰 専門家のサポートを受け、出来ばえを保ったまま設計完了！（費用+15万円）");
   }
 
   box.style.display = 'none';
   document.getElementById('btn-to-phase3').style.display = 'block';
 }
 
+/**
+ * 【ステップ3：開発（かいはつ）】
+ * プログラミングや組み立てを行い、実際にロボットを作ります。
+ */
 function goToPhase3() {
   showScreen('screen-phase3');
   
@@ -298,6 +333,10 @@ function goToPhase3() {
   }, 120);
 }
 
+/**
+ * 【ステップ4：テスト】
+ * できあがったロボットが正しく動くか動かして確かめます。
+ */
 function goToPhase4() {
   showScreen('screen-phase4');
 }
@@ -308,10 +347,10 @@ function handleTestChoice(choice) {
     gameState.satisfaction += 20;
     gameState.days += 4;
     gameState.cost += 10;
-    alert("😁 お客さんは大歓喜！（満足度大幅アップ！）ですが納期とコストが増えました。");
+    alert("😁 お客さんは大喜び！（満足度大幅アップ！）ですが日数とお金が増えました。");
   } else if (choice === 'B') {
     if (Math.random() < 0.7) {
-      alert("🤝 交渉成立！追加予算15万円と納期延長3日をもらいました！");
+      alert("🤝 交渉成立！追加のお金15万円と日数3日をもらいました！");
       currentClient.budget += 15;
       gameState.days += 3;
     } else {
@@ -319,19 +358,24 @@ function handleTestChoice(choice) {
       gameState.satisfaction -= 15;
     }
   } else if (choice === 'C') {
-    alert("🙅‍♂️ きっぱり断りました。計画通りの納期を守ります。（満足度-20%）");
+    alert("🙅‍♂️ きっぱり断りました。約束通りの日数を守ります。（満足度-20%）");
     gameState.satisfaction -= 20;
   }
   box.style.display = 'none';
   document.getElementById('btn-to-result').style.display = 'block';
 }
 
+/**
+ * 【結果発表・納品（のうひん）】
+ * ロボットをお客さんに渡し、QCD（出来ばえ・お金・日数）の総合スコアを計算します。
+ */
 function goToResult() {
   showScreen('screen-result');
 
   let profit = currentClient.budget - gameState.cost;
   let finalSat = gameState.satisfaction;
 
+  // お客さんの好みに合っていたらボーナス点！
   if (currentClient.pref === 'quality' && gameState.quality >= currentClient.quality) {
     finalSat += 15;
   } else if (currentClient.pref === 'days' && gameState.days <= currentClient.days) {
@@ -340,11 +384,18 @@ function goToResult() {
     finalSat += 15;
   }
 
+  // --- QCD得点算出 ---
+  // Quality(Q: 出来ばえ): 目標に対してどれくらい達成できたか (100点満点)
   let qScore = Math.min(100, Math.max(0, Math.round((gameState.quality / currentClient.quality) * 100)));
+  
+  // Cost(C: コスト): どれくらいお金（利益）を残せたか
   let cScore = Math.min(100, Math.max(0, 75 + Math.round(profit * 1.2)));
+
+  // Delivery(D: 納期): 約束の日数を守れたか (遅れると1日につき-10点)
   let delay = Math.max(0, gameState.days - currentClient.days);
   let dScore = Math.min(100, Math.max(0, 100 - (delay * 10)));
 
+  // QCDの平均点
   let qcdTotal = Math.round((qScore + cScore + dScore) / 3);
   gameState.qcdTotal = qcdTotal;
 
@@ -366,29 +417,28 @@ function goToResult() {
   document.getElementById('res-quality').textContent = `${gameState.quality}点（目標:${currentClient.quality}点）`;
 
   let rank = "Bランク";
-  let comment = "無事に納品できました！プロジェクト管理の基本はバッチリです！";
+  let comment = "無事に渡せました！プロジェクト管理の基本はバッチリです！";
 
   if (isDaysOk && isQualityOk && isProfitOk && finalSat >= 95) {
-    rank = "👑 Sランク（神SEリーダー）";
-    comment = "完璧です！お客さんの隠されたニーズも見抜き、納期・予算・品質すべてで最高の成果を出しました！";
+    rank = "👑 Sランク（伝説のリーダーSE）";
+    comment = "素晴らしい！お客さんの隠された好みも見抜き、日数・お金・出来ばえすべてで最高の成果を出しました！";
   } else if (isDaysOk && isQualityOk && isProfitOk) {
-    rank = "🥇 Aランク（一流エンジニア）";
-    comment = "素晴らしい！しっかり利益を残して要望通りのロボットを完成させました！";
+    rank = "🥇 Aランク（プロのSE）";
+    comment = "見事です！しっかり利益を残して要望通りのロボットを完成させました！";
   } else if (!isDaysOk || !isProfitOk) {
-    rank = "⚠️ Cランク（赤字または納期遅れ）";
-    comment = "納期遅れか予算オーバーが発生してしまいました... トラブル対応の計画を見直してみよう！";
+    rank = "⚠️ Cランク（赤字または遅れ）";
+    comment = "日数が遅れたか、予算オーバーになってしまいました... トラブル対応の計画を見直してみよう！";
   }
 
   document.getElementById('res-rank').textContent = rank;
   document.getElementById('res-comment').textContent = comment;
 
-  // ランキングフォームの表示切り替え
   document.getElementById('ranking-form-box').style.display = 'block';
   renderRankingTable();
 }
 
 // ----------------------------------------------------
-// ランキング機能 (LocalStorageベース)
+// ランキング機能 (ブラウザ内に保存)
 // ----------------------------------------------------
 function getRankingData() {
   const data = localStorage.getItem('robot_game_ranking_top10');
@@ -416,7 +466,6 @@ function submitScore() {
   let ranking = getRankingData();
   ranking.push({ name: name, score: gameState.qcdTotal });
   
-  // スコア順にソートし上位10名に絞り込み
   ranking.sort((a, b) => b.score - a.score);
   ranking = ranking.slice(0, 10);
 
@@ -457,6 +506,7 @@ function showScreen(screenId) {
   }
 }
 
+// 選択状態を完全にゼロリセットする
 function resetSelectedParts() {
   selectedParts = { body: null, ai: null, arm: null, staff: null };
   gameState.cost = 0;

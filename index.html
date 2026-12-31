@@ -26,7 +26,7 @@
         </ul>
         <button class="btn btn-primary" onclick="showScreen('screen-client-select')">ロボット作りをスタート！</button>
 
-        <!-- 📱 スマホ用QRコード案内エリア（インラインSVG埋め込み） -->
+        <!-- 📱 スマホ用QRコード案内エリア（現在のURLから動的生成） -->
         <div class="qr-notice-card" style="margin-top: 20px; background: #f0f7ff; border: 2px dashed #3b82f6; border-radius: 10px; padding: 15px; text-align: center;">
           <h3 style="font-size: 1.05rem; color: #1e40af; margin-bottom: 6px;">
             📱 スマホ・タブレット対応
@@ -35,10 +35,10 @@
             スマホのカメラで下のQRコードを読み取ると、モバイル端末からシミュレーションを体験できます！
           </p>
           
-          <!-- 外部サーバーや画像ファイル不要のインラインQRコードSVG -->
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 148 148" width="150" height="150" style="background:white; border-radius:8px; padding:6px; border:2px solid #cbd5e1; display:inline-block;"><rect width="100%" height="100%" fill="#ffffff"/><path d="M8,8h4v4h-4zM12,8h4v4h-4zM16,8h4v4h-4zM20,8h4v4h-4zM24,8h4v4h-4zM28,8h4v4h-4zM32,8h4v4h-4zM48,8h4v4h-4zM60,8h4v4h-4zM72,8h4v4h-4zM76,8h4v4h-4zM80,8h4v4h-4zM84,8h4v4h-4zM88,8h4v4h-4zM92,8h4v4h-4zM96,8h4v4h-4zM100,8h4v4h-4zM104,8h4v4h-4zM112,8h4v4h-4zM116,8h4v4h-4zM120,8h4v4h-4zM124,8h4v4h-4zM128,8h4v4h-4zM132,8h4v4h-4zM136,8h4v4h-4zM8,12h4v4h-4zM32,12h4v4h-4zM48,12h4v4h-4zM56,12h4v4h-4zM64,12h4v4h-4zM68,12h4v4h-4zM72,12h4v4h-4zM76,12h4v4h-4zM80,12h4v4h-4zM84,12h4v4h-4zM96,12h4v4h-4zM100,12h4v4h-4zM104,12h4v4h-4zM112,12h4v4h-4zM136,12h4v4h-4zM8,16h4v4h-4zM16,16h4v4h-4zM20,16h4v4h-4zM24,16h4v4h-4zM32,16h4v4h-4zM40,16h4v4h-4zM44,16h4v4h-4zM48,16h4v4h-4zM52,16h4v4h-4zM60,16h4v4h-4zM64,16h4v4h-4zM72,16h4v4h-4zM96,16h4v4h-4zM112,16h4v4h-4zM120,16h4v4h-4zM124,16h4v4h-4zM128,16h4v4h-4zM136,16h4v4h-4zM8,20h4v4h-4zM16,20h4v4h-4zM20,20h4v4h-4zM24,20h4v4h-4zM32,20h4v4h-4zM48,20h4v4h-4zM52,20h4v4h-4zM56,20h4v4h-4zM60,20h4v4h-4zM64,20h4v4h-4zM68,20h4v4h-4zM80,20h4v4h-4zM84,20h4v4h-4zM88,20h4v4h-4zM96,20h4v4h-4zM100,20h4v4h-4zM104,20h4v4h-4zM112,20h4v4h-4zM120,20h4v4h-4zM124,20h4v4h-4zM128,20h4v4h-4zM136,20h4v4h-4zM8,24h4v4h-4zM16,24h4v4h-4zM20,24h4v4h-4zM24,24h4v4h-4zM32,24h4v4h-4zM48,24h4v4h-4zM56,24h4v4h-4zM64,24h4v4h-4zM80,24h4v4h-4zM84,24h4v4h-4zM96,24h4v4h-4zM100,24h4v4h-4zM112,24h4v4h-4zM120,24h4v4h-4zM124,24h4v4h-4zM128,24h4v4h-4zM136,24h4v4h-4zM8,28h4v4h-4zM32,28h4v4h-4zM44,28h4v4h-4zM48,28h4v4h-4zM52,28h4v4h-4zM56,28h4v4h-4zM60,28h4v4h-4zM80,28h4v4h-4zM84,28h4v4h-4zM88,28h4v4h-4zM96,28h4v4h-4zM100,28h4v4h-4zM112,28h4v4h-4zM136,28h4v4h-4zM8,32h4v4h-4zM12,32h4v4h-4zM16,32h4v4h-4zM20,32h4v4h-4zM24,32h4v4h-4zM28,32h4v4h-4zM32,32h4v4h-4zM40,32h4v4h-4zM48,32h4v4h-4zM56,32h4v4h-4zM64,32h4v4h-4zM72,32h4v4h-4zM80,32h4v4h-4zM88,32h4v4h-4zM96,32h4v4h-4zM104,32h4v4h-4zM112,32h4v4h-4zM116,32h4v4h-4zM120,32h4v4h-4zM124,32h4v4h-4zM128,32h4v4h-4zM132,32h4v4h-4zM136,32h4v4h-4zM40,36h4v4h-4zM52,36h4v4h-4zM60,36h4v4h-4zM64,36h4v4h-4zM72,36h4v4h-4zM76,36h4v4h-4zM80,36h4v4h-4zM88,36h4v4h-4zM92,36h4v4h-4zM96,36h4v4h-4zM100,36h4v4h-4zM8,40h4v4h-4zM12,40h4v4h-4zM16,40h4v4h-4zM24,40h4v4h-4zM28,40h4v4h-4zM32,40h4v4h-4zM36,40h4v4h-4zM40,40h4v4h-4zM44,40h4v4h-4zM56,40h4v4h-4zM64,40h4v4h-4zM68,40h4v4h-4zM76,40h4v4h-4zM84,40h4v4h-4zM88,40h4v4h-4zM92,40h4v4h-4zM108,40h4v4h-4zM112,40h4v4h-4zM128,40h4v4h-4zM12,44h4v4h-4zM20,44h4v4h-4zM28,44h4v4h-4zM36,44h4v4h-4zM44,44h4v4h-4zM64,44h4v4h-4zM68,44h4v4h-4zM76,44h4v4h-4zM88,44h4v4h-4zM104,44h4v4h-4zM112,44h4v4h-4zM124,44h4v4h-4zM136,44h4v4h-4zM8,48h4v4h-4zM16,48h4v4h-4zM24,48h4v4h-4zM32,48h4v4h-4zM40,48h4v4h-4zM44,48h4v4h-4zM48,48h4v4h-4zM52,48h4v4h-4zM60,48h4v4h-4zM80,48h4v4h-4zM88,48h4v4h-4zM96,48h4v4h-4zM112,48h4v4h-4zM116,48h4v4h-4zM120,48h4v4h-4zM124,48h4v4h-4zM132,48h4v4h-4zM136,48h4v4h-4zM12,52h4v4h-4zM20,52h4v4h-4zM28,52h4v4h-4zM36,52h4v4h-4zM48,52h4v4h-4zM68,52h4v4h-4zM76,52h4v4h-4zM80,52h4v4h-4zM92,52h4v4h-4zM96,52h4v4h-4zM108,52h4v4h-4zM112,52h4v4h-4zM116,52h4v4h-4zM124,52h4v4h-4zM132,52h4v4h-4zM8,56h4v4h-4zM16,56h4v4h-4zM24,56h4v4h-4zM32,56h4v4h-4zM40,56h4v4h-4zM48,56h4v4h-4zM56,56h4v4h-4zM72,56h4v4h-4zM76,56h4v4h-4zM88,56h4v4h-4zM92,56h4v4h-4zM104,56h4v4h-4zM108,56h4v4h-4zM112,56h4v4h-4zM124,56h4v4h-4zM136,56h4v4h-4zM12,60h4v4h-4zM20,60h4v4h-4zM28,60h4v4h-4zM36,60h4v4h-4zM44,60h4v4h-4zM52,60h4v4h-4zM60,60h4v4h-4zM68,60h4v4h-4zM72,60h4v4h-4zM88,60h4v4h-4zM92,60h4v4h-4zM96,60h4v4h-4zM104,60h4v4h-4zM112,60h4v4h-4zM124,60h4v4h-4zM128,60h4v4h-4zM136,60h4v4h-4zM8,64h4v4h-4zM16,64h4v4h-4zM24,64h4v4h-4zM32,64h4v4h-4zM40,64h4v4h-4zM48,64h4v4h-4zM56,64h4v4h-4zM68,64h4v4h-4zM72,64h4v4h-4zM108,64h4v4h-4zM112,64h4v4h-4zM116,64h4v4h-4zM132,64h4v4h-4zM136,64h4v4h-4zM12,68h4v4h-4zM20,68h4v4h-4zM28,68h4v4h-4zM36,68h4v4h-4zM44,68h4v4h-4zM52,68h4v4h-4zM56,68h4v4h-4zM60,68h4v4h-4zM72,68h4v4h-4zM76,68h4v4h-4zM80,68h4v4h-4zM88,68h4v4h-4zM92,68h4v4h-4zM100,68h4v4h-4zM104,68h4v4h-4zM116,68h4v4h-4zM120,68h4v4h-4zM124,68h4v4h-4zM132,68h4v4h-4zM8,72h4v4h-4zM16,72h4v4h-4zM24,72h4v4h-4zM32,72h4v4h-4zM40,72h4v4h-4zM48,72h4v4h-4zM52,72h4v4h-4zM56,72h4v4h-4zM68,72h4v4h-4zM76,72h4v4h-4zM84,72h4v4h-4zM88,72h4v4h-4zM92,72h4v4h-4zM100,72h4v4h-4zM104,72h4v4h-4zM108,72h4v4h-4zM112,72h4v4h-4zM132,72h4v4h-4zM136,72h4v4h-4zM12,76h4v4h-4zM20,76h4v4h-4zM28,76h4v4h-4zM36,76h4v4h-4zM44,76h4v4h-4zM56,76h4v4h-4zM60,76h4v4h-4zM64,76h4v4h-4zM68,76h4v4h-4zM76,76h4v4h-4zM88,76h4v4h-4zM112,76h4v4h-4zM128,76h4v4h-4zM136,76h4v4h-4zM8,80h4v4h-4zM16,80h4v4h-4zM24,80h4v4h-4zM32,80h4v4h-4zM40,80h4v4h-4zM48,80h4v4h-4zM56,80h4v4h-4zM64,80h4v4h-4zM88,80h4v4h-4zM96,80h4v4h-4zM112,80h4v4h-4zM116,80h4v4h-4zM120,80h4v4h-4zM124,80h4v4h-4zM132,80h4v4h-4zM136,80h4v4h-4zM12,84h4v4h-4zM20,84h4v4h-4zM28,84h4v4h-4zM36,84h4v4h-4zM44,84h4v4h-4zM56,84h4v4h-4zM60,84h4v4h-4zM68,84h4v4h-4zM76,84h4v4h-4zM80,84h4v4h-4zM92,84h4v4h-4zM100,84h4v4h-4zM112,84h4v4h-4zM116,84h4v4h-4zM120,84h4v4h-4zM124,84h4v4h-4zM132,84h4v4h-4zM8,88h4v4h-4zM16,88h4v4h-4zM24,88h4v4h-4zM32,88h4v4h-4zM40,88h4v4h-4zM48,88h4v4h-4zM60,88h4v4h-4zM64,88h4v4h-4zM72,88h4v4h-4zM76,88h4v4h-4zM80,88h4v4h-4zM92,88h4v4h-4zM104,88h4v4h-4zM108,88h4v4h-4zM112,88h4v4h-4zM132,88h4v4h-4zM136,88h4v4h-4zM12,92h4v4h-4zM20,92h4v4h-4zM28,92h4v4h-4zM36,92h4v4h-4zM44,92h4v4h-4zM68,92h4v4h-4zM72,92h4v4h-4zM88,92h4v4h-4zM92,92h4v4h-4zM96,92h4v4h-4zM104,92h4v4h-4zM108,92h4v4h-4zM112,92h4v4h-4zM128,92h4v4h-4zM136,92h4v4h-4zM8,96h4v4h-4zM16,96h4v4h-4zM24,96h4v4h-4zM32,96h4v4h-4zM40,96h4v4h-4zM48,96h4v4h-4zM52,96h4v4h-4zM60,96h4v4h-4zM68,96h4v4h-4zM72,96h4v4h-4zM76,96h4v4h-4zM112,96h4v4h-4zM120,96h4v4h-4zM124,96h4v4h-4zM132,96h4v4h-4zM136,96h4v4h-4zM12,100h4v4h-4zM20,100h4v4h-4zM28,100h4v4h-4zM36,100h4v4h-4zM44,100h4v4h-4zM52,100h4v4h-4zM60,100h4v4h-4zM72,100h4v4h-4zM76,100h4v4h-4zM80,100h4v4h-4zM88,100h4v4h-4zM92,100h4v4h-4zM96,100h4v4h-4zM100,100h4v4h-4zM104,100h4v4h-4zM116,100h4v4h-4zM120,100h4v4h-4zM132,100h4v4h-4zM8,104h4v4h-4zM16,104h4v4h-4zM24,104h4v4h-4zM32,104h4v4h-4zM40,104h4v4h-4zM48,104h4v4h-4zM52,104h4v4h-4zM68,104h4v4h-4zM80,104h4v4h-4zM84,104h4v4h-4zM88,104h4v4h-4zM92,104h4v4h-4zM100,104h4v4h-4zM104,104h4v4h-4zM108,104h4v4h-4zM112,104h4v4h-4zM116,104h4v4h-4zM120,104h4v4h-4zM40,108h4v4h-4zM44,108h4v4h-4zM60,108h4v4h-4zM68,108h4v4h-4zM92,108h4v4h-4zM100,108h4v4h-4zM104,108h4v4h-4zM120,108h4v4h-4zM124,108h4v4h-4zM132,108h4v4h-4zM136,108h4v4h-4zM8,112h4v4h-4zM12,112h4v4h-4zM16,112h4v4h-4zM20,112h4v4h-4zM24,112h4v4h-4zM28,112h4v4h-4zM32,112h4v4h-4zM40,112h4v4h-4zM48,112h4v4h-4zM52,112h4v4h-4zM56,112h4v4h-4zM60,112h4v4h-4zM76,112h4v4h-4zM92,112h4v4h-4zM96,112h4v4h-4zM100,112h4v4h-4zM104,112h4v4h-4zM112,112h4v4h-4zM120,112h4v4h-4zM132,112h4v4h-4zM136,112h4v4h-4zM8,116h4v4h-4zM32,116h4v4h-4zM40,116h4v4h-4zM44,116h4v4h-4zM60,116h4v4h-4zM68,116h4v4h-4zM88,116h4v4h-4zM92,116h4v4h-4zM104,116h4v4h-4zM120,116h4v4h-4zM8,120h4v4h-4zM16,120h4v4h-4zM20,120h4v4h-4zM24,120h4v4h-4zM32,120h4v4h-4zM40,120h4v4h-4zM48,120h4v4h-4zM52,120h4v4h-4zM56,120h4v4h-4zM64,120h4v4h-4zM72,120h4v4h-4zM84,120h4v4h-4zM88,120h4v4h-4zM92,120h4v4h-4zM96,120h4v4h-4zM104,120h4v4h-4zM108,120h4v4h-4zM112,120h4v4h-4zM116,120h4v4h-4zM120,120h4v4h-4zM136,120h4v4h-4zM8,124h4v4h-4zM16,124h4v4h-4zM20,124h4v4h-4zM24,124h4v4h-4zM32,124h4v4h-4zM44,124h4v4h-4zM52,124h4v4h-4zM60,124h4v4h-4zM64,124h4v4h-4zM68,124h4v4h-4zM72,124h4v4h-4zM76,124h4v4h-4zM88,124h4v4h-4zM116,124h4v4h-4zM120,124h4v4h-4zM124,124h4v4h-4zM128,124h4v4h-4zM136,124h4v4h-4zM8,128h4v4h-4zM16,128h4v4h-4zM20,128h4v4h-4zM24,128h4v4h-4zM32,128h4v4h-4zM40,128h4v4h-4zM48,128h4v4h-4zM64,128h4v4h-4zM68,128h4v4h-4zM72,128h4v4h-4zM80,128h4v4h-4zM92,128h4v4h-4zM104,128h4v4h-4zM108,128h4v4h-4zM116,128h4v4h-4zM120,128h4v4h-4zM124,128h4v4h-4zM128,128h4v4h-4zM136,128h4v4h-4zM8,132h4v4h-4zM32,132h4v4h-4zM40,132h4v4h-4zM44,132h4v4h-4zM52,132h4v4h-4zM60,132h4v4h-4zM64,132h4v4h-4zM72,132h4v4h-4zM76,132h4v4h-4zM80,132h4v4h-4zM84,132h4v4h-4zM92,132h4v4h-4zM100,132h4v4h-4zM104,132h4v4h-4zM108,132h4v4h-4zM112,132h4v4h-4zM116,132h4v4h-4zM120,132h4v4h-4zM132,132h4v4h-4zM8,136h4v4h-4zM12,136h4v4h-4zM16,136h4v4h-4zM20,136h4v4h-4zM24,136h4v4h-4zM28,136h4v4h-4zM32,136h4v4h-4zM40,136h4v4h-4zM48,136h4v4h-4zM52,136h4v4h-4zM56,136h4v4h-4zM64,136h4v4h-4zM68,136h4v4h-4zM80,136h4v4h-4zM84,136h4v4h-4zM88,136h4v4h-4zM92,136h4v4h-4zM100,136h4v4h-4zM104,136h4v4h-4zM108,136h4v4h-4zM112,136h4v4h-4zM124,136h4v4h-4zM132,136h4v4h-4zM136,136h4v4h-4z" fill="#000000"/></svg>
+          <!-- 現在のページURLから動的に生成されるQRコード表示領域 -->
+          <div id="qr-code-container"></div>
           
-          <p id="qr-url-text" style="font-size: 0.75rem; color: #64748b; margin-top: 8px;"></p>
+          <p id="qr-url-text" style="font-size: 0.75rem; color: #64748b; margin-top: 8px; word-break: break-all;"></p>
         </div>
       </div>
     </div>
@@ -236,11 +236,413 @@
     </div>
   </div>
 
+  <!-- クライアントサイド動的QRコード生成スクリプト -->
   <script>
+    var qrcode = (function() {
+      var PAD0 = 0xEC, PAD1 = 0x11;
+      var QRMath = {
+        glog: function(n) { if (n < 1) throw new Error("glog(" + n + ")"); return QRMath.LOG_TABLE[n]; },
+        gexp: function(n) { while (n < 0) n += 255; while (n >= 255) n -= 255; return QRMath.EXP_TABLE[n]; },
+        EXP_TABLE: new Array(256), LOG_TABLE: new Array(256)
+      };
+      var x = 1;
+      for (var i = 0; i < 255; i++) {
+        QRMath.EXP_TABLE[i] = x;
+        QRMath.LOG_TABLE[x] = i;
+        x <<= 1;
+        if (x & 256) { x ^= 285; }
+      }
+      function QRPolynomial(num, shift) {
+        if (num.length == undefined) throw new Error(num.length + "/" + shift);
+        var offset = 0;
+        while (offset < num.length && num[offset] == 0) offset++;
+        var len = num.length - offset;
+        if (len <= 0) { this.num = [0]; return; }
+        this.num = new Array(len + shift);
+        for (var i = 0; i < len; i++) this.num[i] = num[offset + i];
+        for (var i = len; i < len + shift; i++) this.num[i] = 0;
+      }
+      QRPolynomial.prototype = {
+        get: function(index) { return this.num[index]; },
+        getLength: function() { return this.num.length; },
+        multiply: function(e) {
+          var num = new Array(this.getLength() + e.getLength() - 1);
+          for (var i = 0; i < num.length; i++) num[i] = 0;
+          for (var i = 0; i < this.getLength(); i++) {
+            for (var j = 0; j < e.getLength(); j++) {
+              if (this.get(i) != 0 && e.get(j) != 0) {
+                num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i)) + QRMath.glog(e.get(j)));
+              }
+            }
+          }
+          return new QRPolynomial(num, 0);
+        },
+        mod: function(e) {
+          if (this.getLength() - e.getLength() < 0) return this;
+          var ratio = QRMath.glog(this.get(0)) - QRMath.glog(e.get(0));
+          var num = new Array(this.getLength());
+          for (var i = 0; i < this.getLength(); i++) num[i] = this.get(i);
+          for (var i = 0; i < e.getLength(); i++) {
+            if (e.get(i) != 0) {
+              num[i] ^= QRMath.gexp(QRMath.glog(e.get(i)) + ratio);
+            }
+          }
+          return new QRPolynomial(num, 0).mod(e);
+        }
+      };
+      function QRRSBlock(totalCount, dataCount) { this.totalCount = totalCount; this.dataCount = dataCount; }
+      QRRSBlock.RS_BLOCK_TABLE = [
+        [1, 26, 19], [1, 26, 16], [1, 26, 13], [1, 26, 9],
+        [1, 44, 34], [1, 44, 28], [1, 44, 22], [1, 44, 16],
+        [1, 70, 55], [1, 70, 44], [2, 35, 17], [2, 35, 13],
+        [1, 100, 80], [2, 50, 32], [2, 50, 24], [4, 25, 9],
+        [1, 134, 108], [2, 67, 43], [2, 33, 15, 2, 34, 16], [2, 33, 11, 2, 34, 12],
+        [2, 86, 68], [4, 43, 27], [4, 43, 19], [4, 43, 15],
+        [2, 98, 78], [4, 49, 31], [2, 32, 14, 4, 33, 15], [4, 39, 13, 1, 40, 14],
+        [2, 121, 97], [2, 60, 38, 2, 61, 39], [4, 40, 18, 2, 41, 19], [4, 40, 14, 2, 41, 15],
+        [2, 146, 116], [3, 58, 36, 2, 59, 37], [4, 36, 16, 4, 37, 17], [4, 36, 12, 4, 37, 13],
+        [2, 86, 68, 2, 87, 69], [4, 69, 43, 1, 70, 44], [6, 43, 19, 2, 44, 20], [6, 43, 15, 2, 44, 16]
+      ];
+      QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+        var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+        if (rsBlock == undefined) throw new Error("bad rs block @ typeNumber:" + typeNumber);
+        var length = rsBlock.length / 3;
+        var list = [];
+        for (var i = 0; i < length; i++) {
+          var count = rsBlock[i * 3 + 0];
+          var totalCount = rsBlock[i * 3 + 1];
+          var dataCount = rsBlock[i * 3 + 2];
+          for (var j = 0; j < count; j++) list.push(new QRRSBlock(totalCount, dataCount));
+        }
+        return list;
+      };
+      QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+        switch (errorCorrectLevel) {
+          case 1: return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+          case 0: return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+          case 3: return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+          case 2: return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+        }
+      };
+      function QRBitBuffer() { this.buffer = []; this.length = 0; }
+      QRBitBuffer.prototype = {
+        get: function(index) { var bufIndex = Math.floor(index / 8); return ((this.buffer[bufIndex] >>> (7 - index % 8)) & 1) == 1; },
+        put: function(num, length) { for (var i = 0; i < length; i++) this.putBit(((num >>> (length - i - 1)) & 1) == 1); },
+        putBit: function(bit) {
+          var bufIndex = Math.floor(this.length / 8);
+          if (this.buffer.length <= bufIndex) this.buffer.push(0);
+          if (bit) this.buffer[bufIndex] |= (0x80 >>> (this.length % 8));
+          this.length++;
+        }
+      };
+      function QRCodeModel(typeNumber, errorCorrectLevel) {
+        this.typeNumber = typeNumber;
+        this.errorCorrectLevel = errorCorrectLevel;
+        this.modules = null;
+        this.moduleCount = 0;
+        this.dataCache = null;
+        this.dataList = [];
+      }
+      QRCodeModel.prototype = {
+        addData: function(data) { this.dataList.push(new QR8bitByte(data)); this.dataCache = null; },
+        isDark: function(row, col) { return this.modules[row][col]; },
+        getModuleCount: function() { return this.moduleCount; },
+        make: function() {
+          if (this.typeNumber < 1) {
+            for (var typeNumber = 1; typeNumber < 40; typeNumber++) {
+              var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+              var buffer = new QRBitBuffer();
+              for (var i = 0; i < this.dataList.length; i++) {
+                var data = this.dataList[i];
+                buffer.put(4, 4);
+                buffer.put(data.getLength(), QRUtil.getLengthInBits(4, typeNumber));
+                data.write(buffer);
+              }
+              var totalDataCount = 0;
+              for (var i = 0; i < rsBlocks.length; i++) totalDataCount += rsBlocks[i].dataCount;
+              if (buffer.length <= totalDataCount * 8) { this.typeNumber = typeNumber; break; }
+            }
+          }
+          this.makeImpl(false, this.getBestMaskPattern());
+        },
+        makeImpl: function(test, maskPattern) {
+          this.moduleCount = this.typeNumber * 4 + 17;
+          this.modules = new Array(this.moduleCount);
+          for (var row = 0; row < this.moduleCount; row++) {
+            this.modules[row] = new Array(this.moduleCount);
+            for (var col = 0; col < this.moduleCount; col++) this.modules[row][col] = null;
+          }
+          this.setupPositionProbePattern(0, 0);
+          this.setupPositionProbePattern(this.moduleCount - 7, 0);
+          this.setupPositionProbePattern(0, this.moduleCount - 7);
+          this.setupPositionAdjustPattern();
+          this.setupTimingPattern();
+          this.setupTypeInfo(test, maskPattern);
+          if (this.typeNumber >= 7) this.setupTypeNumber(test);
+          if (this.dataCache == null) this.dataCache = QRCodeModel.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+          this.mapData(this.dataCache, maskPattern);
+        },
+        setupPositionProbePattern: function(row, col) {
+          for (var r = -1; r <= 7; r++) {
+            if (row + r <= -1 || this.moduleCount <= row + r) continue;
+            for (var c = -1; c <= 7; c++) {
+              if (col + c <= -1 || this.moduleCount <= col + c) continue;
+              if ((0 <= r && r <= 6 && (c == 0 || c == 6)) || (0 <= c && c <= 6 && (r == 0 || r == 6)) || (2 <= r && r <= 4 && 2 <= c && c <= 4)) {
+                this.modules[row + r][col + c] = true;
+              } else {
+                this.modules[row + r][col + c] = false;
+              }
+            }
+          }
+        },
+        getBestMaskPattern: function() {
+          var minLostPoint = 0, bestMaskPattern = 0;
+          for (var i = 0; i < 8; i++) {
+            this.makeImpl(true, i);
+            var lostPoint = QRUtil.getLostPoint(this);
+            if (i == 0 || minLostPoint > lostPoint) { minLostPoint = lostPoint; bestMaskPattern = i; }
+          }
+          return bestMaskPattern;
+        },
+        setupTimingPattern: function() {
+          for (var r = 8; r < this.moduleCount - 8; r++) { if (this.modules[r][6] != null) continue; this.modules[r][6] = (r % 2 == 0); }
+          for (var c = 8; c < this.moduleCount - 8; c++) { if (this.modules[6][c] != null) continue; this.modules[6][c] = (c % 2 == 0); }
+        },
+        setupPositionAdjustPattern: function() {
+          var pos = QRUtil.getPatternPosition(this.typeNumber);
+          for (var i = 0; i < pos.length; i++) {
+            for (var j = 0; j < pos.length; j++) {
+              var row = pos[i], col = pos[j];
+              if (this.modules[row][col] != null) continue;
+              for (var r = -2; r <= 2; r++) {
+                for (var c = -2; c <= 2; c++) {
+                  if (r == -2 || r == 2 || c == -2 || c == 2 || (r == 0 && c == 0)) {
+                    this.modules[row + r][col + c] = true;
+                  } else {
+                    this.modules[row + r][col + c] = false;
+                  }
+                }
+              }
+            }
+          }
+        },
+        setupTypeNumber: function(test) {
+          var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+          for (var i = 0; i < 18; i++) {
+            var mod = (!test && ((bits >> i) & 1) == 1);
+            this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+          }
+          for (var i = 0; i < 18; i++) {
+            var mod = (!test && ((bits >> i) & 1) == 1);
+            this.modules[i % 3 + this.moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+          }
+        },
+        setupTypeInfo: function(test, maskPattern) {
+          var data = (this.errorCorrectLevel << 3) | maskPattern;
+          var bits = QRUtil.getBCHTypeInfo(data);
+          for (var i = 0; i < 15; i++) {
+            var mod = (!test && ((bits >> i) & 1) == 1);
+            if (i < 6) this.modules[i][8] = mod;
+            else if (i < 8) this.modules[i + 1][8] = mod;
+            else this.modules[this.moduleCount - 15 + i][8] = mod;
+          }
+          for (var i = 0; i < 15; i++) {
+            var mod = (!test && ((bits >> i) & 1) == 1);
+            if (i < 8) this.modules[8][this.moduleCount - i - 1] = mod;
+            else if (i < 9) this.modules[8][15 - i - 1 + 1] = mod;
+            else this.modules[8][15 - i - 1] = mod;
+          }
+          this.modules[this.moduleCount - 8][8] = (!test);
+        },
+        mapData: function(data, maskPattern) {
+          var inc = -1, row = this.moduleCount - 1, bitIndex = 7, byteIndex = 0;
+          for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+            if (col == 6) col--;
+            while (true) {
+              for (var c = 0; c < 2; c++) {
+                if (this.modules[row][col - c] == null) {
+                  var dark = false;
+                  if (byteIndex < data.length) dark = (((data[byteIndex] >>> bitIndex) & 1) == 1);
+                  var mask = QRUtil.getMask(maskPattern, row, col - c);
+                  if (mask) dark = !dark;
+                  this.modules[row][col - c] = dark;
+                  bitIndex--;
+                  if (bitIndex == -1) { byteIndex++; bitIndex = 7; }
+                }
+              }
+              row += inc;
+              if (row < 0 || this.moduleCount <= row) { row -= inc; inc = -inc; break; }
+            }
+          }
+        }
+      };
+      QRCodeModel.createData = function(typeNumber, errorCorrectLevel, dataList) {
+        var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+        var buffer = new QRBitBuffer();
+        for (var i = 0; i < dataList.length; i++) {
+          var data = dataList[i];
+          buffer.put(4, 4);
+          buffer.put(data.getLength(), QRUtil.getLengthInBits(4, typeNumber));
+          data.write(buffer);
+        }
+        var totalDataCount = 0;
+        for (var i = 0; i < rsBlocks.length; i++) totalDataCount += rsBlocks[i].dataCount;
+        if (buffer.length > totalDataCount * 8) throw new Error("code length overflow.");
+        if (buffer.length + 4 <= totalDataCount * 8) buffer.put(0, 4);
+        while (buffer.length % 8 != 0) buffer.putBit(false);
+        while (true) {
+          if (buffer.length >= totalDataCount * 8) break;
+          buffer.put(PAD0, 8);
+          if (buffer.length >= totalDataCount * 8) break;
+          buffer.put(PAD1, 8);
+        }
+        return QRCodeModel.createBytes(buffer, rsBlocks);
+      };
+      QRCodeModel.createBytes = function(buffer, rsBlocks) {
+        var offset = 0, maxDcCount = 0, maxEcCount = 0;
+        var dcdata = new Array(rsBlocks.length), ecdata = new Array(rsBlocks.length);
+        for (var r = 0; r < rsBlocks.length; r++) {
+          var dcCount = rsBlocks[r].dataCount, ecCount = rsBlocks[r].totalCount - dcCount;
+          maxDcCount = Math.max(maxDcCount, dcCount);
+          maxEcCount = Math.max(maxEcCount, ecCount);
+          dcdata[r] = new Array(dcCount);
+          for (var i = 0; i < dcdata[r].length; i++) dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+          offset += dcCount;
+          var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+          var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+          var modPoly = rawPoly.mod(rsPoly);
+          ecdata[r] = new Array(rsPoly.getLength() - 1);
+          for (var i = 0; i < ecdata[r].length; i++) {
+            var modIndex = i + modPoly.getLength() - ecdata[r].length;
+            ecdata[r][i] = (modIndex >= 0) ? modPoly.get(modIndex) : 0;
+          }
+        }
+        var totalCodeCount = 0;
+        for (var i = 0; i < rsBlocks.length; i++) totalCodeCount += rsBlocks[i].totalCount;
+        var data = new Array(totalCodeCount), index = 0;
+        for (var i = 0; i < maxDcCount; i++) {
+          for (var r = 0; r < rsBlocks.length; r++) { if (i < dcdata[r].length) data[index++] = dcdata[r][i]; }
+        }
+        for (var i = 0; i < maxEcCount; i++) {
+          for (var r = 0; r < rsBlocks.length; r++) { if (i < ecdata[r].length) data[index++] = ecdata[r][i]; }
+        }
+        return data;
+      };
+      function QR8bitByte(data) { this.data = data; }
+      QR8bitByte.prototype = {
+        getLength: function() { return unescape(encodeURIComponent(this.data)).length; },
+        write: function(buffer) {
+          var str = unescape(encodeURIComponent(this.data));
+          for (var i = 0; i < str.length; i++) buffer.put(str.charCodeAt(i), 8);
+        }
+      };
+      var QRUtil = {
+        PATTERN_POSITION_TABLE: [[], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34], [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50]],
+        G15: (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+        G18: (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+        G15_MASK: (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1),
+        getBCHTypeInfo: function(data) {
+          var d = data << 10;
+          while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15)));
+          }
+          return ((data << 10) | d) ^ QRUtil.G15_MASK;
+        },
+        getBCHTypeNumber: function(data) {
+          var d = data << 12;
+          while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18)));
+          }
+          return (data << 12) | d;
+        },
+        getBCHDigit: function(data) { var digit = 0; while (data != 0) { digit++; data >>>= 1; } return digit; },
+        getPatternPosition: function(typeNumber) { return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1]; },
+        getMask: function(maskPattern, i, j) {
+          switch (maskPattern) {
+            case 0: return (i + j) % 2 == 0;
+            case 1: return i % 2 == 0;
+            case 2: return j % 3 == 0;
+            case 3: return (i + j) % 3 == 0;
+            case 4: return (Math.floor(i / 2) + Math.floor(j / 3)) % 2 == 0;
+            case 5: return (i * j) % 2 + (i * j) % 3 == 0;
+            case 6: return ((i * j) % 2 + (i * j) % 3) % 2 == 0;
+            case 7: return ((i * j) % 3 + (i + j) % 2) % 2 == 0;
+          }
+        },
+        getErrorCorrectPolynomial: function(errorCorrectLength) {
+          var a = new QRPolynomial([1], 0);
+          for (var i = 0; i < errorCorrectLength; i++) a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0));
+          return a;
+        },
+        getLostPoint: function(qrCode) {
+          var moduleCount = qrCode.getModuleCount(), lostPoint = 0;
+          for (var row = 0; row < moduleCount; row++) {
+            for (var col = 0; col < moduleCount; col++) {
+              var sameCount = 0, dark = qrCode.isDark(row, col);
+              for (var r = -1; r <= 1; r++) {
+                if (row + r < 0 || moduleCount <= row + r) continue;
+                for (var c = -1; c <= 1; c++) {
+                  if (col + c < 0 || moduleCount <= col + c) continue;
+                  if (r == 0 && c == 0) continue;
+                  if (dark == qrCode.isDark(row + r, col + c)) sameCount++;
+                }
+              }
+              if (sameCount > 5) lostPoint += (3 + sameCount - 5);
+            }
+          }
+          return lostPoint;
+        },
+        getLengthInBits: function(mode, type) { if (1 <= type && type < 10) return 8; return 16; }
+      };
+      return function(typeNumber, errorCorrectLevel) {
+        var ecLevel = 1;
+        if (errorCorrectLevel === 'L') ecLevel = 1;
+        else if (errorCorrectLevel === 'M') ecLevel = 0;
+        else if (errorCorrectLevel === 'Q') ecLevel = 3;
+        else if (errorCorrectLevel === 'H') ecLevel = 2;
+        return new QRCodeModel(typeNumber, ecLevel);
+      };
+    })();
+
     document.addEventListener('DOMContentLoaded', function() {
-      var d = 'bizhikarusayama-cpu' + '.github.io/robot-game/';
-      var el = document.getElementById('qr-url-text');
-      if (el) el.textContent = 'https://' + d;
+      try {
+        // 現在アクセスされているページの完全なURLを取得
+        var currentUrl = window.location.href;
+        
+        var elText = document.getElementById('qr-url-text');
+        if (elText) {
+          elText.textContent = currentUrl;
+        }
+
+        var qrContainer = document.getElementById('qr-code-container');
+        if (qrContainer) {
+          var qr = qrcode(0, 'M');
+          qr.addData(currentUrl);
+          qr.make();
+          
+          var count = qr.getModuleCount();
+          var size = 150;
+          var cellSize = size / count;
+          
+          var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + size + ' ' + size + '" width="' + size + '" height="' + size + '" style="background:#ffffff; border-radius:8px; padding:6px; border:2px solid #cbd5e1; display:inline-block;"><rect width="100%" height="100%" fill="#ffffff"/>';
+          var pathData = "";
+          for (var r = 0; r < count; r++) {
+            for (var c = 0; c < count; c++) {
+              if (qr.isDark(r, c)) {
+                var x = (c * cellSize).toFixed(2);
+                var y = (r * cellSize).toFixed(2);
+                var w = (cellSize + 0.05).toFixed(2);
+                var h = (cellSize + 0.05).toFixed(2);
+                pathData += 'M' + x + ',' + y + 'h' + w + 'v' + h + 'h-' + w + 'z ';
+              }
+            }
+          }
+          svg += '<path d="' + pathData + '" fill="#000000"/></svg>';
+          qrContainer.innerHTML = svg;
+        }
+      } catch(e) {
+        console.error("QR Code Generation Error:", e);
+      }
     });
   </script>
 

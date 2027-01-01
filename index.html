@@ -1,227 +1,1085 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-<head>
+ <head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'unsafe-inline' blob: https://cdn.tailwindcss.com/3.4.17 https://unpkg.com/lucide@1.43.0/dist/umd/ https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/ https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/ https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/ https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.32.0/ https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/ https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/ https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/ https://cdn.jsdelivr.net/npm/mathjs@12.4.3/lib/browser/ https://cdn.jsdelivr.net/npm/three@0.160.0/build/ https://cdn.jsdelivr.net/npm/tone@14.9.17/build/ https://cdn.jsdelivr.net/npm/matter-js@0.19.0/build/ https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/ https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/ https://cdn.jsdelivr.net/npm/cytoscape@3.34.3/dist/ https://unpkg.com/roughjs@4.6.6/bundled/;style-src 'self' 'unsafe-inline' https://fonts.googleapis.com/css https://fonts.googleapis.com/css2 https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/ https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/ https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.46.0/dist/ https://cdn.jsdelivr.net/npm/iconoir@7.12.1/css/;img-src 'self' blob: data: https://unpkg.com/leaflet@1.9.4/dist/images/ https://cdn.jsdelivr.net/npm/heroicons@2.2.0/ https://lh3.googleusercontent.com https://contribution.usercontent.google.com https://lh3.google.com/rd-notebooklm/ https://lh3-dz.googleusercontent.com/notebooklm-qual/ https://lh3-dz.sandbox.google.com/rd-notebooklm-qual/ https://lh3-dy.googleusercontent.com/notebooklm/ https://lh3-dy.sandbox.google.com/rd-notebooklm/;font-src 'self' data: https://fonts.gstatic.com/s/ https://fonts.gstatic.com/l/ https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/fonts/ https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/ https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.46.0/dist/fonts/ https://www.gstatic.com/external_hosted/katex/dist/fonts/;connect-src 'self' https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/ https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/ https://cdn.jsdelivr.net/npm/plotly.js@2.32.0/dist/topojson/;frame-src 'none';media-src 'self' blob: data:;object-src 'none';base-uri 'none';form-action 'none';worker-src 'self' blob:">
+  <script>document.addEventListener('securitypolicyviolation',function(e){try{var u=e.blockedURI||'',s=e.sourceFile||'';if(!/^https?:/i.test(u)||/^(chrome|moz|safari|safari-web)-extension(:|$)/i.test(s)){return;}window.parent.postMessage({version:'1.0',action:'ResourceBlocked',payload:{uri:u,directive:e.effectiveDirective||''}},'*');}catch(_){}});</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SE受託開発シミュレーションツール | システム開発プロセス学習</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+  <style>
+  :root {
+    --primary-color: #2563eb;
+    --primary-hover: #1d4ed8;
+    --bg-color: #f1f5f9;
+    --card-bg: #ffffff;
+    --text-color: #1e293b;
+    --text-muted: #64748b;
+    --border-color: #cbd5e1;
+    --success-color: #059669;
+    --warning-color: #d97706;
+    --danger-color: #dc2626;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    padding: 20px 10px;
+  }
+
+  .game-container {
+    max-width: 750px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    padding: 25px;
+    border: 1px solid #e2e8f0;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #f1f5f9;
+  }
+
+  header h1 {
+    font-size: 1.6rem;
+    color: #0f172a;
+    margin-bottom: 6px;
+  }
+
+  header .subtitle {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .screen {
+    display: none;
+  }
+
+  .screen.active {
+    display: block;
+  }
+
+  .card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+
+  .card h2 {
+    font-size: 1.25rem;
+    color: #1e293b;
+    margin-bottom: 12px;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-block;
+    width: 100%;
+    padding: 12px 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 10px;
+  }
+
+  .btn-primary {
+    background-color: var(--primary-color);
+    color: #ffffff;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--primary-hover);
+  }
+
+  .btn-secondary {
+    background-color: #64748b;
+    color: #ffffff;
+  }
+
+  .btn-secondary:hover {
+    background-color: #475569;
+  }
+
+  .btn-success {
+    background-color: var(--success-color);
+    color: #ffffff;
+  }
+
+  .btn-success:hover {
+    background-color: #047857;
+  }
+
+  .btn-success:disabled {
+    background-color: #94a3b8;
+    cursor: not-allowed;
+  }
+
+  .btn-choice {
+    text-align: left;
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+    font-size: 0.9rem;
+    padding: 14px;
+    margin-bottom: 10px;
+  }
+
+  .btn-choice:hover {
+    background-color: #e2e8f0;
+    border-color: #94a3b8;
+  }
+
+  /* Client Selection */
+  .client-card {
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    background: #ffffff;
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .client-card:hover {
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+  }
+
+  .client-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .avatar-icon {
+    font-size: 2rem;
+    background: #f1f5f9;
+    padding: 6px;
+    border-radius: 50%;
+  }
+
+  .mood-box {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .face-icon {
+    font-size: 1.1rem;
+  }
+
+  .dialogue-box {
+    background: #f8fafc;
+    border-left: 4px solid var(--primary-color);
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    border-radius: 0 6px 6px 0;
+    margin-bottom: 12px;
+  }
+
+  .interview-box {
+    margin: 15px 0;
+    padding: 12px;
+    background: #eff6ff;
+    border-radius: 8px;
+  }
+
+  .hint-output {
+    font-size: 0.85rem;
+    color: #1e40af;
+    margin-top: 8px;
+    font-weight: 500;
+  }
+
+  /* Status Grid */
+  .status-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 15px;
+  }
+
+  .status-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+  }
+
+  .status-box span {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .status-box strong {
+    font-size: 1rem;
+    color: #0f172a;
+  }
+
+  /* Parts & Options */
+  .parts-section {
+    margin-top: 20px;
+  }
+
+  .part-group {
+    margin-bottom: 18px;
+  }
+
+  .part-group h4 {
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+    color: #334155;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .opt-btn {
+    text-align: left;
+    padding: 12px 14px;
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    cursor: pointer;
+    font-size: 0.88rem;
+    transition: all 0.15s;
+  }
+
+  .opt-btn:hover {
+    border-color: #94a3b8;
+    background: #f8fafc;
+  }
+
+  .opt-btn.selected {
+    border-color: var(--primary-color);
+    background-color: #eff6ff;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+  }
+
+  /* Progress Bar */
+  .progress-bar-bg {
+    background: #e2e8f0;
+    border-radius: 9999px;
+    height: 16px;
+    overflow: hidden;
+    margin: 15px 0;
+  }
+
+  .progress-bar-fill {
+    background: linear-gradient(90deg, #3b82f6, #10b981);
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+
+  /* Event Card */
+  .event-card {
+    border-radius: 10px;
+    padding: 15px;
+    margin: 15px 0;
+    background: #fff;
+  }
+
+  .red-border {
+    border: 2px solid #fca5a5;
+    background: #fef2f2;
+  }
+
+  .yellow-border {
+    border: 2px solid #fde047;
+    background: #fefce8;
+  }
+
+  .choice-group {
+    margin-top: 15px;
+  }
+
+  /* Preview Box */
+  .system-preview-box {
+    text-align: center;
+    padding: 20px;
+    background: #f8fafc;
+    border-radius: 12px;
+    margin: 15px 0;
+  }
+
+  .system-big-icon {
+    font-size: 4rem;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .system-result-badge {
+    text-align: center;
+    margin-bottom: 15px;
+  }
+
+  .system-illustration {
+    font-size: 3.5rem;
+  }
+
+  /* Score Box */
+  .qcd-score-box {
+    background: #eff6ff;
+    border: 2px solid #93c5fd;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    margin: 15px 0;
+  }
+
+  .qcd-score-box h3 {
+    font-size: 1.2rem;
+    color: #1e40af;
+    margin-bottom: 10px;
+  }
+
+  .qcd-breakdown {
+    display: flex;
+    justify-content: space-around;
+    font-size: 0.85rem;
+    color: #1e3a8a;
+  }
+
+  /* Ranking */
+  .ranking-form {
+    background: #f8fafc;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 15px 0;
+    text-align: center;
+  }
+
+  .name-input-group {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 10px;
+  }
+
+  .name-input-group input {
+    padding: 8px 12px;
+    font-size: 1rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    width: 130px;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .ranking-board {
+    margin-top: 20px;
+  }
+
+  .ranking-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+  }
+
+  .ranking-table th, .ranking-table td {
+    padding: 8px 12px;
+    font-size: 0.85rem;
+    text-align: center;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .ranking-table th {
+    background: #f1f5f9;
+    color: #475569;
+  }
+
+  @media (max-width: 600px) {
+    .status-grid {
+      grid-template-columns: 1fr;
+    }
+    .qcd-breakdown {
+      flex-direction: column;
+      gap: 5px;
+    }
+  }
+</style>
+ </head>
+ <body>
   <div class="game-container">
-    <header>
-      <h1>💻 めざせ！システム開発の達人</h1>
-      <p class="subtitle">ITシステム受託開発を通してシステムエンジニア（SE）の実務プロセスを体験するシミュレーションツールです。</p>
-    </header>
-
-    <!-- 1. タイトル画面 -->
-    <div id="screen-title" class="screen active">
-      <div class="card">
-        <h2>シミュレーションの流れ</h2>
-        <p>あなたはシステムを作るチームのリーダー（SE）です！<br>4つのステップを進めてお客さんの仕事が楽になるシステムを提案・完成させよう。</p>
-        <ul style="text-align: left; margin: 15px 25px; line-height: 1.6;">
-          <li><strong>①お客さん選び：</strong>5人のお客さんからチャレンジしたい頼みごとを選ぼう！</li>
-          <li><strong>②作り方をきめる（要件定義）：</strong>質問でお客さんを笑顔にして満足度アップ！機能とスタッフを選ぼう。</li>
-          <li><strong>③構築（設計・開発）：</strong>トラブルを乗り越えてシステムを構築しよう！</li>
-          <li><strong>④たしかめ＆ランキング（テスト）：</strong>出来ばえ（QCDスコア）でトップ10を目指そう！</li>
-        </ul>
-        <button class="btn btn-primary" onclick="showScreen('screen-client-select')">システム開発をスタート！</button>
-      </div>
+   <header>
+    <h1>💻 めざせ！システム開発の達人</h1>
+    <p class="subtitle">ITシステム受託開発を通してシステムエンジニア（SE）の実務プロセスを体験するシミュレーションツールです。</p>
+   </header>
+   <!-- 1. タイトル画面 -->
+   <div id="screen-title" class="screen active">
+    <div class="card">
+     <h2>シミュレーションの流れ</h2>
+     <p>あなたはシステムを作るチームのリーダー（SE）です！
+      <br>
+      4つのステップを進めてお客さんの仕事が楽になるシステムを提案・完成させよう。</p>
+     <ul style="text-align: left; margin: 15px 25px; line-height: 1.6;">
+      <li><strong>①お客さん選び：</strong>5人のお客さんからチャレンジしたい頼みごとを選ぼう！</li>
+      <li><strong>②作り方をきめる（要件定義）：</strong>質問でお客さんを笑顔にして満足度アップ！機能とスタッフを選ぼう。</li>
+      <li><strong>③構築（設計・開発）：</strong>トラブルを乗り越えてシステムを構築しよう！</li>
+      <li><strong>④たしかめ＆ランキング（テスト）：</strong>出来ばえ（QCDスコア）でトップ10を目指そう！</li>
+     </ul>
+     <button class="btn btn-primary" onclick="showScreen(&#39;screen-client-select&#39;)">システム開発をスタート！</button>
     </div>
-
-    <!-- 2. お客さん選択画面 -->
-    <div id="screen-client-select" class="screen">
-      <div class="card">
-        <h2>👥 どのお客さんの仕事改善の相談を受ける？</h2>
-        <p style="font-size:0.85rem; color:#666; margin-bottom:15px;">お客さんの困りごとを解決して仕事が楽になる最適なシステムを提案しよう！</p>
-        <div id="client-list-container">
-          <!-- JSでカードが生成されます -->
-        </div>
-      </div>
+   </div>
+   <!-- 2. お客さん選択画面 -->
+   <div id="screen-client-select" class="screen">
+    <div class="card">
+     <h2>👥 どのお客さんの仕事改善の相談を受ける？</h2>
+     <p style="font-size:0.85rem; color:#666; margin-bottom:15px;">お客さんの困りごとを解決して仕事が楽になる最適なシステムを提案しよう！</p>
+     <div id="client-list-container">
+      <!-- JSでカードが生成されます -->
+     </div>
     </div>
-
-    <!-- 3. 工程1：要件定義画面 -->
-    <div id="screen-phase1" class="screen">
-      <div class="card order-card">
-        <div class="client-header">
-          <span id="client-avatar" class="avatar-icon">👨‍⚕️</span>
-          <div>
-            <h3 id="client-name">病院の院長さん</h3>
-            <div class="mood-box">ごきげん度: <span id="client-face" class="face-icon">😐</span> <small>(質問すると笑顔に！)</small></div>
-          </div>
-        </div>
-        <p id="client-dialogue" class="dialogue-box">「メッセージ」</p>
-        
-        <div class="interview-box">
-          <button id="btn-ask" class="btn btn-secondary" onclick="askClient()">💬 お客さんに質問する (<span id="ask-count-text">あと2回</span>)</button>
-          <p id="hint-text" class="hint-output">質問すると、隠された好みや性格のヒントが聞けて、満足度がアップします！</p>
-        </div>
-
-        <div class="status-grid">
-          <div class="status-box"><span>使えるお金（予算）</span><strong id="target-budget">100万円</strong></div>
-          <div class="status-box"><span>完成の日（納期）</span><strong id="target-days">30日以内</strong></div>
-          <div class="status-box"><span>求める出来ばえ（品質）</span><strong id="target-quality">70点以上</strong></div>
-        </div>
+   </div>
+   <!-- 3. 工程1：要件定義画面 -->
+   <div id="screen-phase1" class="screen">
+    <div class="card order-card">
+     <div class="client-header">
+      <span id="client-avatar" class="avatar-icon">👨‍⚕️</span>
+      <div>
+       <h3 id="client-name">病院の院長さん</h3>
+       <div class="mood-box">
+        ごきげん度: <span id="client-face" class="face-icon">😐</span> <small>(質問すると笑顔に！)</small>
+       </div>
       </div>
-
-      <div class="parts-section">
-        <h3>🛠️ 【ステップ1：要件定義】システム構成と開発スタッフを選ぶ</h3>
-
-        <div class="part-group">
-          <h4>1. サーバー・開発基盤 🖥️</h4>
-          <div class="options">
-            <button class="opt-btn" onclick="selectPart('body', 0)"><strong>☁️ 標準クラウドサーバー</strong><br>💰20万円 / ⏱️5日 / ⭐20点</button>
-            <button class="opt-btn" onclick="selectPart('body', 1)"><strong>🛡️ 高セキュリティ専用サーバー</strong><br>💰40万円 / ⏱️10日 / ⭐40点</button>
-          </div>
-        </div>
-
-        <div class="part-group">
-          <h4>2. システム機能・業務自動化 🧠</h4>
-          <div class="options">
-            <button class="opt-btn" onclick="selectPart('ai', 0)"><strong>🧹 業務効率化・自動化機能</strong><br>💰20万円 / ⏱️6日 / ⭐25点</button>
-            <button class="opt-btn" onclick="selectPart('ai', 1)"><strong>💬 お問合せ自動チャットボット</strong><br>💰30万円 / ⏱️8日 / ⭐35点</button>
-            <button class="opt-btn" onclick="selectPart('ai', 2)"><strong>🌟 統合AIアシスタント機能</strong><br>💰45万円 / ⏱️12日 / ⭐50点</button>
-          </div>
-        </div>
-
-        <div class="part-group">
-          <h4>3. ユーザー画面（UI/UXデザイン） 💻</h4>
-          <div class="options">
-            <button class="opt-btn" onclick="selectPart('arm', 0)"><strong>📱 シンプルWeb画面</strong><br>💰15万円 / ⏱️4日 / ⭐15点</button>
-            <button class="opt-btn" onclick="selectPart('arm', 1)"><strong>💻 高機能管理ダッシュボード</strong><br>💰25万円 / ⏱️7日 / ⭐30点</button>
-          </div>
-        </div>
-
-        <div class="part-group">
-          <h4>4. 作るスタッフ（開発者） 👨‍💻</h4>
-          <div class="options">
-            <button class="opt-btn" onclick="selectPart('staff', 0)"><strong>🐣 ひよこエンジニア</strong><br>💰10万円 / ⏱️+3日 / ⭐0点</button>
-            <button class="opt-btn" onclick="selectPart('staff', 1)"><strong>👔 ベテランエンジニア</strong><br>💰25万円 / ⏱️+0日 / ⭐10点</button>
-            <button class="opt-btn" onclick="selectPart('staff', 2)"><strong>⚡ 天才プログラマー</strong><br>💰45万円 / ⏱️-3日 / ⭐20点</button>
-          </div>
-        </div>
+     </div>
+     <p id="client-dialogue" class="dialogue-box">「メッセージ」</p>
+     <div class="interview-box">
+      <button id="btn-ask" class="btn btn-secondary" onclick="askClient()">💬 お客さんに質問する (<span id="ask-count-text">あと2回</span>)</button>
+      <p id="hint-text" class="hint-output">質問すると、隠された好みや性格のヒントが聞けて、満足度がアップします！</p>
+     </div>
+     <div class="status-grid">
+      <div class="status-box">
+       <span>使えるお金（予算）</span><strong id="target-budget">100万円</strong>
       </div>
-
-      <div class="card current-summary">
-        <h3>📊 計画の合計</h3>
-        <p>費用: <strong id="total-cost">0万円</strong> | 日数: <strong id="total-days">0日</strong> | 品質: <strong id="total-quality">0点</strong></p>
-        <button id="btn-to-phase2" class="btn btn-success" onclick="startPhase1To2Transition()" disabled>計画完了！【設計ステップ】へ進む</button>
+      <div class="status-box">
+       <span>完成の日（納期）</span><strong id="target-days">30日以内</strong>
       </div>
+      <div class="status-box">
+       <span>求める出来ばえ（品質）</span><strong id="target-quality">70点以上</strong>
+      </div>
+     </div>
     </div>
-
-    <!-- 4. トランジション画面 -->
-    <div id="screen-transition-1-2" class="screen">
-      <div class="card">
-        <h2>📑 設計図（つくり方の計画書）を作成中...</h2>
-        <div class="progress-bar-bg">
-          <div id="transition-bar" class="progress-bar-fill"></div>
-        </div>
-        <p>お客さんの要望をまとめて、システムの設計図（仕様書）を描いています。</p>
+    <div class="parts-section">
+     <h3>🛠️ 【ステップ1：要件定義】システム構成と開発スタッフを選ぶ</h3>
+     <div class="part-group">
+      <h4>1. サーバー・開発基盤 🖥️</h4>
+      <div class="options">
+       <button class="opt-btn" onclick="selectPart(&#39;server&#39;, 0)"><strong>☁️ 標準クラウドサーバー</strong>
+        <br>💰20万円 / ⏱️5日 / ⭐20点</button> <button class="opt-btn" onclick="selectPart(&#39;server&#39;, 1)"><strong>🛡️ 高セキュリティ専用サーバー</strong>
+        <br>💰40万円 / ⏱️10日 / ⭐40点</button>
       </div>
-    </div>
-
-    <!-- 5. 工程2：設計画面 -->
-    <div id="screen-phase2" class="screen">
-      <div class="card">
-        <h2>📐 【ステップ2：設計】トラブル対応</h2>
-        <p>システムの設計図・仕様書をチェックしています...</p>
-        
-        <div id="design-event-box" class="event-card red-border">
-          <h3 id="design-event-title">🚨 イベントタイトル</h3>
-          <p id="design-event-desc">イベント説明</p>
-          <div id="design-choices" class="choice-group"></div>
-        </div>
-
-        <button id="btn-to-phase3" class="btn btn-success" onclick="goToPhase3()" style="display:none; margin-top:15px;">設計完了！【開発ステップ】に進む</button>
+     </div>
+     <div class="part-group">
+      <h4>2. システム機能・業務自動化 🧠</h4>
+      <div class="options">
+       <button class="opt-btn" onclick="selectPart(&#39;feature&#39;, 0)"><strong>🧹 業務効率化・自動化機能</strong>
+        <br>💰20万円 / ⏱️6日 / ⭐25点</button> <button class="opt-btn" onclick="selectPart(&#39;feature&#39;, 1)"><strong>💬 お問合せ自動応答AI機能</strong>
+        <br>💰30万円 / ⏱️8日 / ⭐35点</button> <button class="opt-btn" onclick="selectPart(&#39;feature&#39;, 2)"><strong>🌟 統合AIアシスタント機能</strong>
+        <br>💰45万円 / ⏱️12日 / ⭐50点</button>
       </div>
-    </div>
-
-    <!-- 6. 工程3：開発画面 -->
-    <div id="screen-phase3" class="screen">
-      <div class="card">
-        <h2>⚙️ 【ステップ3：開発】プログラミング＆システム構築</h2>
-        <div class="robot-preview-box">
-          <span id="dev-robot-icon" class="robot-big-icon">💻</span>
-          <p id="dev-robot-parts-text">システム構築中...</p>
-        </div>
-        <div class="progress-bar-bg">
-          <div id="progress-bar" class="progress-bar-fill"></div>
-        </div>
-        <p id="dev-status-text">システムを構築中...（<span id="current-day">0</span>日目）</p>
+     </div>
+     <div class="part-group">
+      <h4>3. ユーザー画面（UI/UXデザイン） 💻</h4>
+      <div class="options">
+       <button class="opt-btn" onclick="selectPart(&#39;ui&#39;, 0)"><strong>📱 シンプルWeb画面</strong>
+        <br>💰15万円 / ⏱️4日 / ⭐15点</button> <button class="opt-btn" onclick="selectPart(&#39;ui&#39;, 1)"><strong>💻 高機能管理ダッシュボード</strong>
+        <br>💰25万円 / ⏱️7日 / ⭐30点</button>
       </div>
-    </div>
-
-    <!-- 7. 工程4：テスト画面 -->
-    <div id="screen-phase4" class="screen">
-      <div class="card">
-        <h2>🧪 【ステップ4：テスト】動きのチェックと話し合い</h2>
-        <p>完成したシステムが正しく動作するかテストしています...</p>
-        <div id="test-event-box" class="event-card yellow-border">
-          <h3 id="test-event-title">🚨 お客さんからの急な追加要望！</h3>
-          <p id="test-event-desc">テストを見たお客さんが『やっぱり音声認識機能も追加して！』と言ってきました。</p>
-          <div class="choice-group">
-            <button class="btn btn-choice" onclick="handleTestChoice('A')">【A】無料で追加を引き受ける（満足度アップ！でも日数+4日・お金+10万）</button>
-            <button class="btn btn-choice" onclick="handleTestChoice('B')">【B】追加のお金と日数をもらう交渉をする（成功すればハッピー！）</button>
-            <button class="btn btn-choice" onclick="handleTestChoice('C')">【C】約束通りだと断る（満足度は下がるが計画を守る）</button>
-          </div>
-        </div>
-        <button id="btn-to-result" class="btn btn-success" onclick="goToResult()" style="display:none;">テスト完了！【渡す（納品）・結果発表】へ</button>
+     </div>
+     <div class="part-group">
+      <h4>4. 作るスタッフ（開発者） 👨‍💻</h4>
+      <div class="options">
+       <button class="opt-btn" onclick="selectPart(&#39;staff&#39;, 0)"><strong>🐣 ひよこエンジニア</strong>
+        <br>💰10万円 / ⏱️+3日 / ⭐0点</button> <button class="opt-btn" onclick="selectPart(&#39;staff&#39;, 1)"><strong>👔 ベテランエンジニア</strong>
+        <br>💰25万円 / ⏱️+0日 / ⭐10点</button> <button class="opt-btn" onclick="selectPart(&#39;staff&#39;, 2)"><strong>⚡ 天才プログラマー</strong>
+        <br>💰45万円 / ⏱️-3日 / ⭐20点</button>
       </div>
+     </div>
     </div>
-
-    <!-- 8. 結果＆ランキング画面 -->
-    <div id="screen-result" class="screen">
-      <div class="card">
-        <h2>🎉 システムの納品完了！</h2>
-        <div class="robot-result-badge">
-          <div id="final-robot-illustration" class="robot-illustration">💻</div>
-          <p id="final-robot-name" style="font-weight:bold; margin-top:5px;">業務効率化システム</p>
-        </div>
-
-        <div class="qcd-score-box">
-          <h3>🏆 QCD総合得点: <span id="res-qcd-total">0</span>点 / 100点</h3>
-          <div class="qcd-breakdown">
-            <span>出来ばえ(Q): <strong id="res-q-score">0</strong>pt</span>
-            <span>残ったお金(C): <strong id="res-c-score">0</strong>pt</span>
-            <span>約束の日数(D): <strong id="res-d-score">0</strong>pt</span>
-          </div>
-        </div>
-
-        <!-- イニシャル名前登録フォーム -->
-        <div id="ranking-form-box" class="ranking-form">
-          <h4>🏅 ランキング登録（アルファベット5文字）</h4>
-          <div class="name-input-group">
-            <input type="text" id="player-name-input" maxlength="5" placeholder="TAROU" pattern="[A-Za-z]{1,5}">
-            <button class="btn btn-primary" style="margin-top:0; width:auto;" onclick="submitScore()">登録</button>
-          </div>
-        </div>
-
-        <!-- ランキング表示テーブル -->
-        <div class="ranking-board">
-          <h4>📊 TOP 10 ランキング</h4>
-          <table class="ranking-table">
-            <thead>
-              <tr><th>順位</th><th>名前</th><th>スコア</th></tr>
-            </thead>
-            <tbody id="ranking-table-body">
-            </tbody>
-          </table>
-        </div>
-
-        <div class="result-details" style="margin-top:15px;">
-          <p>お客さんの満足度: <strong id="res-satisfaction">100%</strong></p>
-          <p>残ったお金（利益）: <strong id="res-profit">0万円</strong></p>
-          <p>かかった日数: <strong id="res-days">0日</strong></p>
-          <p>システムの品質（信頼性）: <strong id="res-quality">0点</strong></p>
-          <hr style="margin: 15px 0;">
-          <h3 id="res-rank">評価: Sランク</h3>
-          <p id="res-comment">コメントが入ります。</p>
-        </div>
-        <button class="btn btn-primary" onclick="resetGame()">次のお客さんの頼みごとを受ける！</button>
+    <div class="card current-summary">
+     <h3>📊 計画の合計</h3>
+     <p>費用: <strong id="total-cost">0万円</strong> | 日数: <strong id="total-days">0日</strong> | 品質: <strong id="total-quality">0点</strong></p>
+     <button id="btn-to-phase2" class="btn btn-success" onclick="startPhase1To2Transition()" disabled>計画完了！【設計ステップ】へ進む</button>
+    </div>
+   </div>
+   <!-- 4. トランジション画面 -->
+   <div id="screen-transition-1-2" class="screen">
+    <div class="card">
+     <h2>📑 設計図（つくり方の計画書）を作成中...</h2>
+     <div class="progress-bar-bg">
+      <div id="transition-bar" class="progress-bar-fill"></div>
+     </div>
+     <p>お客さんの要望をまとめて、システムの設計図（仕様書）を描いています。</p>
+    </div>
+   </div>
+   <!-- 5. 工程2：設計画面 -->
+   <div id="screen-phase2" class="screen">
+    <div class="card">
+     <h2>📐 【ステップ2：設計】トラブル対応</h2>
+     <p>システムの設計図・仕様書をチェックしています...</p>
+     <div id="design-event-box" class="event-card red-border">
+      <h3 id="design-event-title">🚨 イベントタイトル</h3>
+      <p id="design-event-desc">イベント説明</p>
+      <div id="design-choices" class="choice-group"></div>
+     </div>
+     <button id="btn-to-phase3" class="btn btn-success" onclick="goToPhase3()" style="display:none; margin-top:15px;">設計完了！【開発ステップ】に進む</button>
+    </div>
+   </div>
+   <!-- 6. 工程3：開発画面 -->
+   <div id="screen-phase3" class="screen">
+    <div class="card">
+     <h2>⚙️ 【ステップ3：開発】プログラミング＆システム構築</h2>
+     <div class="system-preview-box">
+      <span id="dev-system-icon" class="system-big-icon">💻</span>
+      <p id="dev-system-status-text">システム構築中...</p>
+     </div>
+     <div class="progress-bar-bg">
+      <div id="progress-bar" class="progress-bar-fill"></div>
+     </div>
+     <p id="dev-status-text">システムを構築中...（<span id="current-day">0</span>日目）</p>
+    </div>
+   </div>
+   <!-- 7. 工程4：テスト画面 -->
+   <div id="screen-phase4" class="screen">
+    <div class="card">
+     <h2>🧪 【ステップ4：テスト】動作チェックと話し合い</h2>
+     <p>完成したシステムが正しく動作するかテストしています...</p>
+     <div id="test-event-box" class="event-card yellow-border">
+      <h3 id="test-event-title">🚨 お客さんからの急な追加要望！</h3>
+      <p id="test-event-desc">テストを見たお客さんが『やっぱりスマホ自動通知機能も追加して！』と言ってきました。</p>
+      <div class="choice-group">
+       <button class="btn btn-choice" onclick="handleTestChoice(&#39;A&#39;)">【A】無料で追加を引き受ける（満足度アップ！でも日数+4日・お金+10万）</button> <button class="btn btn-choice" onclick="handleTestChoice(&#39;B&#39;)">【B】追加のお金と日数をもらう交渉をする（成功すればハッピー！）</button> <button class="btn btn-choice" onclick="handleTestChoice(&#39;C&#39;)">【C】約束通りだと断る（満足度は下がるが計画を守る）</button>
       </div>
+     </div>
+     <button id="btn-to-result" class="btn btn-success" onclick="goToResult()" style="display:none;">テスト完了！【納品・結果発表】へ</button>
     </div>
+   </div>
+   <!-- 8. 結果＆ランキング画面 -->
+   <div id="screen-result" class="screen">
+    <div class="card">
+     <h2>🎉 システムの納品完了！</h2>
+     <div class="system-result-badge">
+      <div id="final-system-illustration" class="system-illustration">💻</div>
+      <p id="final-system-name" style="font-weight:bold; margin-top:5px;">業務効率化システム</p>
+     </div>
+     <div class="qcd-score-box">
+      <h3>🏆 QCD総合得点: <span id="res-qcd-total">0</span>点 / 100点</h3>
+      <div class="qcd-breakdown">
+       <span>出来ばえ(Q): <strong id="res-q-score">0</strong>pt</span> <span>残ったお金(C): <strong id="res-c-score">0</strong>pt</span> <span>約束の日数(D): <strong id="res-d-score">0</strong>pt</span>
+      </div>
+     </div>
+     <!-- イニシャル名前登録フォーム -->
+     <div id="ranking-form-box" class="ranking-form">
+      <h4>🏅 ランキング登録（アルファベット5文字）</h4>
+      <div class="name-input-group">
+       <input type="text" id="player-name-input" maxlength="5" placeholder="TAROU" pattern="[A-Za-z]{1,5}"> <button class="btn btn-primary" style="margin-top:0; width:auto;" onclick="submitScore()">登録</button>
+      </div>
+     </div>
+     <!-- ランキング表示テーブル -->
+     <div class="ranking-board">
+      <h4>📊 TOP 10 ランキング</h4>
+      <table class="ranking-table">
+       <thead>
+        <tr>
+         <th>順位</th>
+         <th>名前</th>
+         <th>スコア</th>
+        </tr>
+       </thead>
+       <tbody id="ranking-table-body"></tbody>
+      </table>
+     </div>
+     <div class="result-details" style="margin-top:15px;">
+      <p>お客さんの満足度: <strong id="res-satisfaction">100%</strong></p>
+      <p>残ったお金（利益）: <strong id="res-profit">0万円</strong></p>
+      <p>かかった日数: <strong id="res-days">0日</strong></p>
+      <p>システムの品質（信頼性）: <strong id="res-quality">0点</strong></p>
+      <hr style="margin: 15px 0;">
+      <h3 id="res-rank">評価: Sランク</h3>
+      <p id="res-comment">コメントが入ります。</p>
+     </div>
+     <button class="btn btn-primary" onclick="resetGame()">次のお客さんの頼みごとを受ける！</button>
+    </div>
+   </div>
   </div>
+  <script>
+  // Game State
+  const CLIENTS = [
+    {
+      id: 0,
+      name: "病院の院長さん",
+      avatar: "👨‍⚕️",
+      dialogue: "「患者さんの診察待ち時間を減らして、受付やカルテ入力を効率化するシステムを作ってほしい！」",
+      budget: 100,
+      days: 30,
+      quality: 70,
+      hints: [
+        "ヒント①: 院長先生は患者さんの個人情報を扱うため、セキュリティの高さ(Q)を一番気にしています！",
+        "ヒント②: 多少予算が増えても、動作が安定していて安全な専用サーバーを望んでいます。"
+      ],
+      pref: { server: 1, feature: 0, ui: 1, staff: 1 }
+    },
+    {
+      id: 1,
+      name: "レストランのシェフ",
+      avatar: "👨‍🍳",
+      dialogue: "「調理に集中したい！注文受けと在庫管理を自動化するシステムをお願いできるかな？」",
+      budget: 80,
+      days: 20,
+      quality: 60,
+      hints: [
+        "ヒント①: シェフは新店舗オープン（20日以内）に絶対に間に合わせたい(D重視)と考えています！",
+        "ヒント②: お問合せや注文を自動で受ける自動応答AI機能に強い関心を持っています。"
+      ],
+      pref: { server: 0, feature: 1, ui: 0, staff: 2 }
+    },
+    {
+      id: 2,
+      name: "小学校の先生",
+      avatar: "👩‍🏫",
+      dialogue: "「毎朝の出欠確認と保護者への連絡プリントをデジタル化して、生徒に向き合う時間を増やしたいです。」",
+      budget: 120,
+      days: 35,
+      quality: 75,
+      hints: [
+        "ヒント①: 先生は使いやすさを重視しており、誰でも直感的に操作できる管理画面を希望しています！",
+        "ヒント②: 生徒や保護者がスマホから簡単に扱えるWebシステムが喜ばれます。"
+      ],
+      pref: { server: 0, feature: 0, ui: 0, staff: 1 }
+    },
+    {
+      id: 3,
+      name: "工場の工場長",
+      avatar: "👷‍♂️",
+      dialogue: "「製品の検品作業と機械の故障予知をシステム化して、ラインの停止事故を防ぎたい！」",
+      budget: 150,
+      days: 40,
+      quality: 85,
+      hints: [
+        "ヒント①: 工場長は超高精度なAIアシスタント機能(品質重視)を求めています！",
+        "ヒント②: 予算は豊富にあるので、優秀なエンジニアと専用サーバーで万全を期したいそうです。"
+      ],
+      pref: { server: 1, feature: 2, ui: 1, staff: 2 }
+    },
+    {
+      id: 4,
+      name: "アパレルショップの店長",
+      avatar: "👩‍💼",
+      dialogue: "「実店舗とネットショップの在庫を自動連動させて、リアルタイムで売上分析したいわ！」",
+      budget: 90,
+      days: 25,
+      quality: 65,
+      hints: [
+        "ヒント①: 店長さんはコストパフォーマンス(予算90万以内)を最も意識しています！",
+        "ヒント②: 売上データを一目で確認できる高機能ダッシュボードに興味津々です。"
+      ],
+      pref: { server: 0, feature: 0, ui: 1, staff: 1 }
+    }
+  ];
 
-  <script src="script.js"></script>
+  const PARTS_DATA = {
+    server: [
+      { name: "☁️ 標準クラウドサーバー", cost: 20, days: 5, quality: 20 },
+      { name: "🛡️ 高セキュリティ専用サーバー", cost: 40, days: 10, quality: 40 }
+    ],
+    feature: [
+      { name: "🧹 業務効率化・自動化機能", cost: 20, days: 6, quality: 25 },
+      { name: "💬 お問合せ自動応答AI機能", cost: 30, days: 8, quality: 35 },
+      { name: "🌟 統合AIアシスタント機能", cost: 45, days: 12, quality: 50 }
+    ],
+    ui: [
+      { name: "📱 シンプルWeb画面", cost: 15, days: 4, quality: 15 },
+      { name: "💻 高機能管理ダッシュボード", cost: 25, days: 7, quality: 30 }
+    ],
+    staff: [
+      { name: "🐣 ひよこエンジニア", cost: 10, days: 3, quality: 0 },
+      { name: "👔 ベテランエンジニア", cost: 25, days: 0, quality: 10 },
+      { name: "⚡ 天才プログラマー", cost: 45, days: -3, quality: 20 }
+    ]
+  };
 
-</body>
+  const DESIGN_EVENTS = [
+    {
+      title: "🚨 外部APIの仕様変更が発覚！",
+      desc: "連携予定だった外部サービスの利用規約が変更され、プログラムの修正が必要になりました。",
+      choices: [
+        { label: "【A】残業して対応する（費用+5万円、工期+2日、品質保持）", cost: 5, days: 2, quality: 0, sat: 0 },
+        { label: "【B】機能を簡略化して乗り切る（費用+0円、工期+0日、品質-5点）", cost: 0, days: 0, quality: -5, sat: -5 },
+        { label: "【C】専門ライブラリを緊急導入する（費用+10万円、工期-1日、品質+5点）", cost: 10, days: -1, quality: 5, sat: 5 }
+      ]
+    },
+    {
+      title: "🚨 データベース設計のパフォーマンス課題！",
+      desc: "データ件数が増えた際に表示が遅くなる懸念が浮上しました。",
+      choices: [
+        { label: "【A】インデックス再設計と高速化（費用+8万円、工期+3日、品質+10点）", cost: 8, days: 3, quality: 10, sat: 5 },
+        { label: "【B】標準の構成のまま進める（影響なし）", cost: 0, days: 0, quality: 0, sat: 0 }
+      ]
+    }
+  ];
+
+  let activeClient = null;
+  let askCount = 2;
+  let clientSatisfactionBonus = 0;
+  let selectedParts = { server: null, feature: null, ui: null, staff: null };
+  let eventEffect = { cost: 0, days: 0, quality: 0, sat: 0 };
+  let testEffect = { cost: 0, days: 0, quality: 0, sat: 0 };
+
+  // Utility to switch screens
+  function showScreen(screenId) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    const target = document.getElementById(screenId);
+    if (target) {
+      target.classList.add('active');
+      window.scrollTo(0, 0);
+    }
+  }
+
+  // Render client selection
+  function renderClientList() {
+    const container = document.getElementById('client-list-container');
+    if (!container) return;
+    container.innerHTML = '';
+    CLIENTS.forEach((c, idx) => {
+      const card = document.createElement('div');
+      card.className = 'client-card';
+      card.onclick = () => selectClient(idx);
+      card.innerHTML = `
+        <div class="client-header">
+          <span class="avatar-icon">${c.avatar}</span>
+          <div>
+            <h3 style="font-size:1.1rem; color:#0f172a;">${c.name}</h3>
+            <span style="font-size:0.8rem; color:#64748b;">予算: ${c.budget}万円 / 納期: ${c.days}日以内 / 要求品質: ${c.quality}点</span>
+          </div>
+        </div>
+        <p class="dialogue-box" style="margin-bottom:0;">${c.dialogue}</p>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  // Select client
+  function selectClient(idx) {
+    activeClient = CLIENTS[idx];
+    askCount = 2;
+    clientSatisfactionBonus = 0;
+    selectedParts = { server: null, feature: null, ui: null, staff: null };
+    eventEffect = { cost: 0, days: 0, quality: 0, sat: 0 };
+    testEffect = { cost: 0, days: 0, quality: 0, sat: 0 };
+
+    document.getElementById('client-avatar').textContent = activeClient.avatar;
+    document.getElementById('client-name').textContent = activeClient.name;
+    document.getElementById('client-dialogue').textContent = activeClient.dialogue;
+    document.getElementById('client-face').textContent = '😐';
+    
+    document.getElementById('target-budget').textContent = activeClient.budget + '万円';
+    document.getElementById('target-days').textContent = activeClient.days + '日以内';
+    document.getElementById('target-quality').textContent = activeClient.quality + '点以上';
+
+    document.getElementById('ask-count-text').textContent = 'あと' + askCount + '回';
+    document.getElementById('btn-ask').disabled = false;
+    document.getElementById('hint-text').textContent = '質問すると、隠された好みや性格のヒントが聞けて、満足度がアップします！';
+
+    // Reset option buttons styling
+    document.querySelectorAll('.opt-btn').forEach(btn => btn.classList.remove('selected'));
+    updateSummary();
+
+    showScreen('screen-phase1');
+  }
+
+  // Ask Client Question
+  function askClient() {
+    if (!activeClient || askCount <= 0) return;
+    askCount--;
+    clientSatisfactionBonus += 10;
+    document.getElementById('ask-count-text').textContent = 'あと' + askCount + '回';
+    
+    const faceEl = document.getElementById('client-face');
+    if (askCount === 1) {
+      faceEl.textContent = '🙂';
+      document.getElementById('hint-text').textContent = activeClient.hints[0];
+    } else {
+      faceEl.textContent = '😄';
+      document.getElementById('hint-text').textContent = activeClient.hints[1];
+      document.getElementById('btn-ask').disabled = true;
+    }
+  }
+
+  // Select Part
+  function selectPart(cat, optionIdx) {
+    selectedParts[cat] = optionIdx;
+    
+    // Highlight UI
+    const groupMap = { server: 0, feature: 1, ui: 2, staff: 3 };
+    const groupEl = document.querySelectorAll('.part-group')[groupMap[cat]];
+    if (groupEl) {
+      groupEl.querySelectorAll('.opt-btn').forEach((btn, idx) => {
+        if (idx === optionIdx) btn.classList.add('selected');
+        else btn.classList.remove('selected');
+      });
+    }
+
+    updateSummary();
+  }
+
+  // Update Summary
+  function updateSummary() {
+    let cost = 0, days = 0, quality = 0;
+    let count = 0;
+
+    Object.keys(selectedParts).forEach(cat => {
+      const idx = selectedParts[cat];
+      if (idx !== null) {
+        const item = PARTS_DATA[cat][idx];
+        cost += item.cost;
+        days += item.days;
+        quality += item.quality;
+        count++;
+      }
+    });
+
+    document.getElementById('total-cost').textContent = cost + '万円';
+    document.getElementById('total-days').textContent = days + '日';
+    document.getElementById('total-quality').textContent = quality + '点';
+
+    const btnNext = document.getElementById('btn-to-phase2');
+    btnNext.disabled = (count < 4);
+  }
+
+  // Phase 1 -> 2 Transition
+  function startPhase1To2Transition() {
+    showScreen('screen-transition-1-2');
+    const bar = document.getElementById('transition-bar');
+    bar.style.width = '0%';
+    let p = 0;
+    const timer = setInterval(() => {
+      p += 10;
+      bar.style.width = p + '%';
+      if (p >= 100) {
+        clearInterval(timer);
+        renderDesignEvent();
+        showScreen('screen-phase2');
+      }
+    }, 150);
+  }
+
+  // Phase 2: Design Event
+  function renderDesignEvent() {
+    const ev = DESIGN_EVENTS[Math.floor(Math.random() * DESIGN_EVENTS.length)];
+    document.getElementById('design-event-title').textContent = ev.title;
+    document.getElementById('design-event-desc').textContent = ev.desc;
+    
+    const container = document.getElementById('design-choices');
+    container.innerHTML = '';
+    
+    ev.choices.forEach((c) => {
+      const btn = document.createElement('button');
+      btn.className = 'btn btn-choice';
+      btn.textContent = c.label;
+      btn.onclick = () => {
+        eventEffect = { cost: c.cost, days: c.days, quality: c.quality, sat: c.sat };
+        container.querySelectorAll('.btn-choice').forEach(b => b.style.opacity = '0.5');
+        btn.style.opacity = '1';
+        btn.style.borderColor = '#2563eb';
+        document.getElementById('btn-to-phase3').style.display = 'block';
+      };
+      container.appendChild(btn);
+    });
+
+    document.getElementById('btn-to-phase3').style.display = 'none';
+  }
+
+  // Phase 3: Development Animation
+  function goToPhase3() {
+    showScreen('screen-phase3');
+    const progressBar = document.getElementById('progress-bar');
+    const statusText = document.getElementById('dev-status-text');
+    const currentDayEl = document.getElementById('current-day');
+    
+    let totalPlannedDays = 0;
+    Object.keys(selectedParts).forEach(cat => {
+      totalPlannedDays += PARTS_DATA[cat][selectedParts[cat]].days;
+    });
+    totalPlannedDays += eventEffect.days;
+    if (totalPlannedDays < 1) totalPlannedDays = 1;
+
+    progressBar.style.width = '0%';
+    let day = 0;
+    const timer = setInterval(() => {
+      day++;
+      currentDayEl.textContent = day;
+      const pct = Math.min(100, Math.round((day / totalPlannedDays) * 100));
+      progressBar.style.width = pct + '%';
+
+      if (day >= totalPlannedDays) {
+        clearInterval(timer);
+        setTimeout(() => {
+          showScreen('screen-phase4');
+        }, 500);
+      }
+    }, 100);
+  }
+
+  // Phase 4: Test Choice
+  function handleTestChoice(choice) {
+    if (choice === 'A') {
+      testEffect = { cost: 10, days: 4, quality: 10, sat: 15 };
+    } else if (choice === 'B') {
+      testEffect = { cost: -5, days: 2, quality: 5, sat: 5 };
+    } else { // C
+      testEffect = { cost: 0, days: 0, quality: 0, sat: -10 };
+    }
+
+    const box = document.getElementById('test-event-box');
+    box.querySelectorAll('.btn-choice').forEach(b => b.style.opacity = '0.5');
+    document.getElementById('btn-to-result').style.display = 'block';
+  }
+
+  // Result & Scoring
+  function goToResult() {
+    renderResult();
+    showScreen('screen-result');
+  }
+
+  function renderResult() {
+    let baseCost = 0, baseDays = 0, baseQuality = 0;
+    Object.keys(selectedParts).forEach(cat => {
+      const item = PARTS_DATA[cat][selectedParts[cat]];
+      baseCost += item.cost;
+      baseDays += item.days;
+      baseQuality += item.quality;
+    });
+
+    const finalCost = baseCost + eventEffect.cost + testEffect.cost;
+    const finalDays = baseDays + eventEffect.days + testEffect.days;
+    const finalQuality = baseQuality + eventEffect.quality + testEffect.quality;
+    
+    // QCD Calculation
+    let qScore = Math.min(40, Math.round((finalQuality / activeClient.quality) * 35));
+    const profit = activeClient.budget - finalCost;
+    let cScore = 20;
+    if (profit >= 0) cScore += Math.min(10, Math.round((profit / activeClient.budget) * 10));
+    else cScore = Math.max(0, 20 + profit);
+
+    const daysDiff = activeClient.days - finalDays;
+    let dScore = 20;
+    if (daysDiff >= 0) dScore += Math.min(10, daysDiff * 2);
+    else dScore = Math.max(0, 20 + daysDiff * 3);
+
+    const qcdTotal = Math.min(100, Math.max(0, qScore + cScore + dScore));
+
+    // Satisfaction
+    let satisfaction = 70 + clientSatisfactionBonus + eventEffect.sat + testEffect.sat;
+    if (profit >= 0) satisfaction += 10;
+    if (daysDiff >= 0) satisfaction += 10;
+    satisfaction = Math.min(100, Math.max(20, satisfaction));
+
+    // Rank
+    let rank = 'C';
+    let comment = '無事に納品できましたが、次回はコストとスケジュールの計画をさらによく練ってみましょう！';
+    if (qcdTotal >= 90) {
+      rank = 'Sランク';
+      comment = '素晴らしいシステム設計とプロジェクト管理です！お客さんも大満足で次回案件も確定しました！';
+    } else if (qcdTotal >= 75) {
+      rank = 'Aランク';
+      comment = '非常に完成度の高いプロジェクトでした。お客さんの信頼を勝ち取り、チームの評価も急上昇です！';
+    } else if (qcdTotal >= 60) {
+      rank = 'Bランク';
+      comment = '要求仕様をクリアし無事に納品達成！いくつかのトラブルをうまく切り抜けました。';
+    }
+
+    document.getElementById('res-qcd-total').textContent = qcdTotal;
+    document.getElementById('res-q-score').textContent = qScore;
+    document.getElementById('res-c-score').textContent = cScore;
+    document.getElementById('res-d-score').textContent = dScore;
+
+    document.getElementById('res-satisfaction').textContent = satisfaction + '%';
+    document.getElementById('res-profit').textContent = profit + '万円';
+    document.getElementById('res-days').textContent = finalDays + '日';
+    document.getElementById('res-quality').textContent = finalQuality + '点';
+    document.getElementById('res-rank').textContent = '評価: ' + rank;
+    document.getElementById('res-comment').textContent = comment;
+
+    window.currentScore = qcdTotal;
+
+    renderRankingTable();
+  }
+
+  // Ranking System (localStorage)
+  function submitScore() {
+    const nameInput = document.getElementById('player-name-input');
+    let name = nameInput.value.trim().toUpperCase();
+    if (!name) name = 'GUEST';
+    
+    let scores = JSON.parse(localStorage.getItem('se_sim_scores') || '[]');
+    scores.push({ name: name, score: window.currentScore || 0, date: new Date().toLocaleDateString() });
+    scores.sort((a, b) => b.score - a.score);
+    scores = scores.slice(0, 10);
+    
+    localStorage.setItem('se_sim_scores', JSON.stringify(scores));
+    renderRankingTable();
+    
+    document.getElementById('ranking-form-box').style.display = 'none';
+  }
+
+  function renderRankingTable() {
+    const tbody = document.getElementById('ranking-table-body');
+    if (!tbody) return;
+    let scores = JSON.parse(localStorage.getItem('se_sim_scores') || '[]');
+    if (scores.length === 0) {
+      scores = [
+        { name: 'SATO', score: 95 },
+        { name: 'TANAKA', score: 88 },
+        { name: 'SUZUKI', score: 82 }
+      ];
+    }
+
+    tbody.innerHTML = '';
+    scores.forEach((s, idx) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${idx + 1}位</td>
+        <td><strong>${s.name}</strong></td>
+        <td>${s.score}点</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function resetGame() {
+    document.getElementById('ranking-form-box').style.display = 'block';
+    showScreen('screen-title');
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    renderClientList();
+    renderRankingTable();
+  });
+</script>
+ </body>
 </html>

@@ -3,36 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SE受託開発シミュレーションツール | ロボット開発プロセス学習</title>
+  <title>SE受託開発シミュレーションツール | システム開発プロセス学習</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="game-container">
     <header>
-      <h1>🤖 めざせ！ロボット開発の達人</h1>
-      <p class="subtitle">ロボット受託開発を通してシステムエンジニア（SE）の実務プロセスを体験するシミュレーションツールです。</p>
+      <h1>💻 めざせ！システム開発の達人</h1>
+      <p class="subtitle">ITシステム受託開発を通してシステムエンジニア（SE）の実務プロセスを体験するシミュレーションツールです。</p>
     </header>
 
     <!-- 1. タイトル画面 -->
     <div id="screen-title" class="screen active">
       <div class="card">
         <h2>シミュレーションの流れ</h2>
-        <p>あなたはロボットを作るチームのリーダー（SE）です！<br>4つのステップを進めてお客さんのロボットを完成させよう。</p>
+        <p>あなたはシステムを作るチームのリーダー（SE）です！<br>4つのステップを進めてお客さんの仕事が楽になるシステムを提案・完成させよう。</p>
         <ul style="text-align: left; margin: 15px 25px; line-height: 1.6;">
           <li><strong>①お客さん選び：</strong>5人のお客さんからチャレンジしたい頼みごとを選ぼう！</li>
-          <li><strong>②作り方をきめる（要件定義）：</strong>質問でお客さんを笑顔にして満足度アップ！パーツとスタッフを選ぼう。</li>
-          <li><strong>③組み立て（設計・開発）：</strong>トラブルを乗り越えてロボットを組み立てよう！</li>
+          <li><strong>②作り方をきめる（要件定義）：</strong>質問でお客さんを笑顔にして満足度アップ！機能とスタッフを選ぼう。</li>
+          <li><strong>③構築（設計・開発）：</strong>トラブルを乗り越えてシステムを構築しよう！</li>
           <li><strong>④たしかめ＆ランキング（テスト）：</strong>出来ばえ（QCDスコア）でトップ10を目指そう！</li>
         </ul>
-        <button class="btn btn-primary" onclick="showScreen('screen-client-select')">ロボット作りをスタート！</button>
+        <button class="btn btn-primary" onclick="showScreen('screen-client-select')">システム開発をスタート！</button>
       </div>
     </div>
 
     <!-- 2. お客さん選択画面 -->
     <div id="screen-client-select" class="screen">
       <div class="card">
-        <h2>👥 どのお客さんの頼みごとを受ける？</h2>
-        <p style="font-size:0.85rem; color:#666; margin-bottom:15px;">お客さんによって「使えるお金」「完成させる日」「求める出来ばえ」がちがうよ。</p>
+        <h2>👥 どのお客さんの仕事改善の相談を受ける？</h2>
+        <p style="font-size:0.85rem; color:#666; margin-bottom:15px;">お客さんの困りごとを解決して仕事が楽になる最適なシステムを提案しよう！</p>
         <div id="client-list-container">
           <!-- JSでカードが生成されます -->
         </div>
@@ -64,30 +64,30 @@
       </div>
 
       <div class="parts-section">
-        <h3>🛠️ 【ステップ1：要件定義】パーツと作る人を選ぶ</h3>
+        <h3>🛠️ 【ステップ1：要件定義】システム構成と開発スタッフを選ぶ</h3>
 
         <div class="part-group">
-          <h4>1. ボディ（体） 📦</h4>
+          <h4>1. サーバー・開発基盤 🖥️</h4>
           <div class="options">
-            <button class="opt-btn" onclick="selectPart('body', 0)"><strong>🚙 ノーマルボディ</strong><br>💰20万円 / ⏱️5日 / ⭐20点</button>
-            <button class="opt-btn" onclick="selectPart('body', 1)"><strong>🛡️ ハイパワーボディ</strong><br>💰40万円 / ⏱️10日 / ⭐40点</button>
+            <button class="opt-btn" onclick="selectPart('body', 0)"><strong>☁️ 標準クラウドサーバー</strong><br>💰20万円 / ⏱️5日 / ⭐20点</button>
+            <button class="opt-btn" onclick="selectPart('body', 1)"><strong>🛡️ 高セキュリティ専用サーバー</strong><br>💰40万円 / ⏱️10日 / ⭐40点</button>
           </div>
         </div>
 
         <div class="part-group">
-          <h4>2. AI（頭脳・機能） 🧠</h4>
+          <h4>2. システム機能・業務自動化 🧠</h4>
           <div class="options">
-            <button class="opt-btn" onclick="selectPart('ai', 0)"><strong>🧹 おそうじAI</strong><br>💰20万円 / ⏱️6日 / ⭐25点</button>
-            <button class="opt-btn" onclick="selectPart('ai', 1)"><strong>💬 おしゃべりAI</strong><br>💰30万円 / ⏱️8日 / ⭐35点</button>
-            <button class="opt-btn" onclick="selectPart('ai', 2)"><strong>🌟 万能AI</strong><br>💰45万円 / ⏱️12日 / ⭐50点</button>
+            <button class="opt-btn" onclick="selectPart('ai', 0)"><strong>🧹 業務効率化・自動化機能</strong><br>💰20万円 / ⏱️6日 / ⭐25点</button>
+            <button class="opt-btn" onclick="selectPart('ai', 1)"><strong>💬 お問合せ自動チャットボット</strong><br>💰30万円 / ⏱️8日 / ⭐35点</button>
+            <button class="opt-btn" onclick="selectPart('ai', 2)"><strong>🌟 統合AIアシスタント機能</strong><br>💰45万円 / ⏱️12日 / ⭐50点</button>
           </div>
         </div>
 
         <div class="part-group">
-          <h4>3. うで＆あし 🦾</h4>
+          <h4>3. ユーザー画面（UI/UXデザイン） 💻</h4>
           <div class="options">
-            <button class="opt-btn" onclick="selectPart('arm', 0)"><strong>🦿 プラスチックの腕＆キャスター足</strong><br>💰15万円 / ⏱️4日 / ⭐15点</button>
-            <button class="opt-btn" onclick="selectPart('arm', 1)"><strong>🦾 メカアーム＆万能キャタピラー</strong><br>💰25万円 / ⏱️7日 / ⭐30点</button>
+            <button class="opt-btn" onclick="selectPart('arm', 0)"><strong>📱 シンプルWeb画面</strong><br>💰15万円 / ⏱️4日 / ⭐15点</button>
+            <button class="opt-btn" onclick="selectPart('arm', 1)"><strong>💻 高機能管理ダッシュボード</strong><br>💰25万円 / ⏱️7日 / ⭐30点</button>
           </div>
         </div>
 
@@ -115,7 +115,7 @@
         <div class="progress-bar-bg">
           <div id="transition-bar" class="progress-bar-fill"></div>
         </div>
-        <p>お客さんの要望をまとめて、ロボットの設計図を描いています。</p>
+        <p>お客さんの要望をまとめて、システムの設計図（仕様書）を描いています。</p>
       </div>
     </div>
 
@@ -123,7 +123,7 @@
     <div id="screen-phase2" class="screen">
       <div class="card">
         <h2>📐 【ステップ2：設計】トラブル対応</h2>
-        <p>ロボットの設計図をチェックしています...</p>
+        <p>システムの設計図・仕様書をチェックしています...</p>
         
         <div id="design-event-box" class="event-card red-border">
           <h3 id="design-event-title">🚨 イベントタイトル</h3>
@@ -138,15 +138,15 @@
     <!-- 6. 工程3：開発画面 -->
     <div id="screen-phase3" class="screen">
       <div class="card">
-        <h2>⚙️ 【ステップ3：開発】プログラミング＆組み立て</h2>
+        <h2>⚙️ 【ステップ3：開発】プログラミング＆システム構築</h2>
         <div class="robot-preview-box">
-          <span id="dev-robot-icon" class="robot-big-icon">🤖</span>
-          <p id="dev-robot-parts-text">組み立て中...</p>
+          <span id="dev-robot-icon" class="robot-big-icon">💻</span>
+          <p id="dev-robot-parts-text">システム構築中...</p>
         </div>
         <div class="progress-bar-bg">
           <div id="progress-bar" class="progress-bar-fill"></div>
         </div>
-        <p id="dev-status-text">ロボットを制作中...（<span id="current-day">0</span>日目）</p>
+        <p id="dev-status-text">システムを構築中...（<span id="current-day">0</span>日目）</p>
       </div>
     </div>
 
@@ -154,7 +154,7 @@
     <div id="screen-phase4" class="screen">
       <div class="card">
         <h2>🧪 【ステップ4：テスト】動きのチェックと話し合い</h2>
-        <p>完成したロボットが正しく動くか試しています...</p>
+        <p>完成したシステムが正しく動作するかテストしています...</p>
         <div id="test-event-box" class="event-card yellow-border">
           <h3 id="test-event-title">🚨 お客さんからの急な追加要望！</h3>
           <p id="test-event-desc">テストを見たお客さんが『やっぱり音声認識機能も追加して！』と言ってきました。</p>
@@ -171,10 +171,10 @@
     <!-- 8. 結果＆ランキング画面 -->
     <div id="screen-result" class="screen">
       <div class="card">
-        <h2>🎉 ロボットのお渡し完了！</h2>
+        <h2>🎉 システムの納品完了！</h2>
         <div class="robot-result-badge">
-          <div id="final-robot-illustration" class="robot-illustration">🤖</div>
-          <p id="final-robot-name" style="font-weight:bold; margin-top:5px;">カスタムロボット</p>
+          <div id="final-robot-illustration" class="robot-illustration">💻</div>
+          <p id="final-robot-name" style="font-weight:bold; margin-top:5px;">業務効率化システム</p>
         </div>
 
         <div class="qcd-score-box">
@@ -211,7 +211,7 @@
           <p>お客さんの満足度: <strong id="res-satisfaction">100%</strong></p>
           <p>残ったお金（利益）: <strong id="res-profit">0万円</strong></p>
           <p>かかった日数: <strong id="res-days">0日</strong></p>
-          <p>ロボットの品質（強さ）: <strong id="res-quality">0点</strong></p>
+          <p>システムの品質（信頼性）: <strong id="res-quality">0点</strong></p>
           <hr style="margin: 15px 0;">
           <h3 id="res-rank">評価: Sランク</h3>
           <p id="res-comment">コメントが入ります。</p>
